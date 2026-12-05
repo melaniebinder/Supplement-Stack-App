@@ -1,0 +1,44 @@
+id: protein
+name: Protein powder
+type: other
+synonyms: [protein, whey, whey protein, casein, pea protein, plant protein, soy protein, protein shake, protein isolate]
+forms: [whey, casein, soy, pea and other plant proteins]
+reference_intakes:
+  population: US adults 19+ (NASEM Dietary Reference Intakes)
+  rda:
+    - {group: men, amount: 56, unit: g}
+    - {group: women, amount: 46, unit: g}
+  ul: null
+  notes: The RDA is about 0.8 g per kg of body weight. People doing regular resistance training may benefit from more (about 1.4–2.0 g/kg).
+food_sources: [chicken, fish, Greek yogurt, eggs, tofu, lentils, beans, milk, cheese]
+effect_groups: []
+recommendable: false
+recommendable_note: Most adults already get more protein than they need from food. A powder is a convenience, not a requirement.
+timing:
+  best_slot: any
+  take_with: either
+  note: "Timing matters little. Total daily protein, spread across meals, is what counts."
+  sources: [guideline-issn-protein-2017]
+claims:
+  - id: CLM-PROT-01
+    outcome: Muscle strength and size with resistance training
+    population: Healthy adults doing resistance training
+    direction: benefit
+    evidence_grade: B
+    summary: A meta-analysis of 49 trials found protein supplements added a little strength and muscle during resistance training, with no further gains above about 1.6 g per kg of body weight per day of total protein.
+    sources: [review-morton-protein-2018]
+  - id: CLM-PROT-02
+    outcome: Need for protein supplements in typical diets
+    population: US adults
+    direction: no_effect
+    evidence_grade: B
+    summary: National survey data show that most US adults already exceed their minimum protein needs from food.
+    sources: [study-berryman-protein-intake-2018]
+safety_notes:
+  - level: caution
+    text: Independent testing has found protein powders that didn't contain the labeled amount of protein, and some with heavy metals or added herbal extracts. Choose third-party-tested products.
+    sources: [study-citizens-protein-2024]
+sources: [guideline-issn-protein-2017]
+status: draft
+reviewed_by: null
+reviewed_at: null

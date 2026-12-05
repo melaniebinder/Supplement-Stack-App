@@ -1,0 +1,20 @@
+source_id: review-valerian-2007
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '17517355'
+excerpts:
+- supports:
+  - CLM-VAL-01
+  quote: Most studies found no significant differences between valerian and placebo either in healthy individuals or in persons
+    with general sleep disturbance or insomnia.
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/17517355/
+  sha256: b16d483fda6b091c76995f4c810a0ad563778311814715f3517a68238b166f32
+  title: 'A systematic review of valerian as a sleep aid: safe but not effective.'
+  journal: Sleep medicine reviews
+  year: '2007'
+  doi: 10.1016/j.smrv.2007.03.002
+  pmid: '17517355'

@@ -1,0 +1,26 @@
+source_id: dailymed-spironolactone
+license: excerpt_only
+retrieve:
+  method: dailymed
+  setid: 0fed2822-3a03-4b64-9857-c682fcd462bc
+excerpts:
+- supports:
+  - INT-041
+  - SAFETY:potassium
+  quote: Concomitant administration of ALDACTONE with potassium supplementation or drugs that can increase potassium may lead
+    to severe hyperkalemia.
+  locator: 7.1 Drugs and Supplements Increasing Serum Potassium
+retrieved:
+  at: '2026-12-05'
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc
+  sha256: 9fee6a4b5a7b8e06ac86a70349a14ef2999364839095cc61654e3d1a73969fde
+  title: 'These highlights do not include all the information needed to use ALDACTONE safely and effectively. See full prescribing
+    information for ALDACTONE.
+
+
+    ALDACTONE ® (spironolactone) tablets for oral use
+
+    Initial U.S. Approval: 1960'
+  setid: 0fed2822-3a03-4b64-9857-c682fcd462bc
+  label_version: '26'
+  label_effective: '20261118'

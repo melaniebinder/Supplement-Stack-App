@@ -1,0 +1,17 @@
+source_id: fda-caffeine
+license: public_domain
+retrieve:
+  method: html
+  url: https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much
+excerpts:
+- supports:
+  - RI:caffeine
+  - SAFETY:caffeine
+  quote: For most adults, the FDA has cited 400 milligrams* a day — that's about two to three 12-fluid-ounce cups of coffee
+    — as an amount not generally associated with negative effects.
+  locator: Daily Caffeine Consumption for Most Adults
+retrieved:
+  at: '2026-12-05'
+  url: https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much
+  sha256: 51abddd91b6a10a56279e36ecd323ba84a3ba0f1378c155086475b1f362efc79
+  title: 'Spilling the Beans: How Much Caffeine is Too Much? | FDA'

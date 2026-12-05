@@ -1,6 +1,6 @@
-# Knowledge base: starter set (30 ingredients)
+# Knowledge base (40 supplements)
 
-> ⚠️ **Status: DRAFT, evidence-verified.** All 99 claims, interactions, habits and effect groups are backed by verbatim quotes from retrieved sources (see [`evidence/`](evidence/)). 87 of 114 sources are verified. Every record is still `status: draft` with `reviewed_by: null` until a credentialed professional (PharmD, RD, or MD) reviews it. Safety notes, reference-intake numbers, timing notes and food amounts are only partly verified. **Not medical advice.**
+> ⚠️ **Status: DRAFT, evidence-verified.** All 119 claims, interactions, habits and effect groups are backed by verbatim quotes from retrieved sources (see [`evidence/`](evidence/)). 113 of 140 sources are verified. Every record is still `status: draft` with `reviewed_by: null` until a credentialed professional (PharmD, RD, or MD) reviews it. Safety notes, reference-intake numbers, timing notes and food amounts are only partly verified. **Not medical advice.**
 
 This is the single source of truth for the app (D-005). It follows [`docs/evidence-model.md`](../docs/evidence-model.md).
 
@@ -8,22 +8,25 @@ This is the single source of truth for the app (D-005). It follows [`docs/eviden
 
 | File | Contents |
 |---|---|
-| `ingredients/*.yaml` | 30 ingredients, one file each: synonyms, US adult reference intakes (RDA/AI/UL), unit conversions, food sources, graded claims, safety notes, and whether it can be recommended |
+| `ingredients/*.yaml` | 40 ingredients, one file each: synonyms, US adult reference intakes (RDA/AI/UL), unit conversions, food sources, graded claims, safety notes, and whether it can be recommended |
 | `interactions.yaml` | Pairwise supplement↔supplement and supplement↔drug-class interactions, each with severity, mechanism, recommendation, evidence grade, and sources |
 | `effect-groups.yaml` | Additive-risk groups (bleeding risk, sedative, liver-injury reports, minerals that bind drugs). These catch combinations that pairwise records miss |
 | `drug-classes.yaml` | 21 curated high-risk drug classes (D-006) |
 | `lifestyle-alternatives.yaml` | **Food swaps** (79 servings with amounts, for 13 nutrients) and **habit swaps** for the 7 goal chips (17 graded habits). This is the data behind "You probably don't need this" |
-| `sources.yaml` | Citation registry (114 sources, 87 verified). Everything above cites ids from here |
+| `sources.yaml` | Citation registry (140 sources, 113 verified). Everything above cites ids from here |
 | `evidence/` | **Evidence store**: retrieval records, fingerprints and verbatim quotes for every verified source. See [`evidence/README.md`](evidence/README.md) |
 | `fixtures/synthetic-stacks.yaml` | 3 made-up user stacks with hand-written expected results, ready to become engine tests |
 
-### The 30 ingredients
+### The 40 ingredients
 - **Vitamins (9):** A, B6, B12, folate, biotin, C, D, E, K
-- **Minerals (6):** calcium, iron, magnesium, zinc, selenium, iodine
-- **Other common supplements (7):** omega-3/fish oil, probiotics, melatonin, creatine, CoQ10, psyllium, glucosamine
-- **Botanicals (8):** turmeric, ashwagandha, St. John's wort, ginkgo, garlic, green tea extract, echinacea, red yeast rice
+- **Minerals (8):** calcium, iron, magnesium, zinc, selenium, iodine, potassium, sodium
+- **Sports and wellness powders (5):** protein powder, collagen, greens powder blend, caffeine (pre-workout), creatine
+- **Other common supplements (7):** omega-3/fish oil, probiotics, melatonin, CoQ10, psyllium, glucosamine, L-theanine
+- **Botanicals and mushrooms (11):** turmeric, ashwagandha, St. John's wort, ginkgo, garlic, green tea extract, echinacea, red yeast rice, berberine, valerian, lion's mane
 
-Only **7 of 30** are `recommendable: true` (B12, D, calcium, magnesium, melatonin, creatine, psyllium), and each comes with a `recommend_only_if` condition. That's deliberate: most popular supplements don't clear the A/B evidence bar, and the product says so.
+Only **7 of 40** are `recommendable: true` (B12, D, calcium, magnesium, melatonin, creatine, psyllium), each with a `recommend_only_if` condition. None of the 10 added in December 2026 cleared the bar, which is itself a finding: the most heavily marketed products (greens powders, collagen, lion's mane) have the weakest evidence.
+
+Templates (`templates.yaml`) cover typical multivitamins, a greens powder, an electrolyte mix and a pre-workout, with editable amounts.
 
 ## Rules the validator enforces
 
@@ -58,7 +61,7 @@ npm run validate:strict   # passes only when everything is reviewed and verified
 
 **Swaps** (D-018, D-022):
 - **Food swap:** shown when a nutrient supplement is above need or duplicated. The app picks servings from `food_swaps` to show what covers the RDA.
-- **Habit swap:** shown when the user's "why" chip matches a goal *and* the best `replaces` habit has a **stronger grade** than the supplement's best benefit claim for that goal. Currently this triggers for 19 goal/supplement pairs.
+- **Habit swap:** shown when the user's "why" chip matches a goal *and* the best `replaces` habit has a **stronger grade** than the supplement's best benefit claim for that goal. Currently this triggers for 27 goal/supplement pairs across 10 goals.
 - `swap: route_to_clinician` (B12 and iron for energy) shows "get checked" instead, because a real deficiency needs the supplement.
 
 ## Known gaps / next steps

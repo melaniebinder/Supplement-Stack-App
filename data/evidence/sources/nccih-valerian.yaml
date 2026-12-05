@@ -1,0 +1,21 @@
+source_id: nccih-valerian
+license: public_domain
+retrieve:
+  method: html
+  url: https://www.nccih.nih.gov/health/valerian
+excerpts:
+- supports:
+  - CLM-VAL-01
+  quote: In its 2017 clinical practice guidelines, the American Academy of Sleep Medicine recommended against using valerian
+    for chronic insomnia in adults.
+  locator: What do we know about effectiveness
+- supports:
+  - SAFETY:valerian
+  - GROUP:sedative
+  quote: The safety of long-term use of valerian is unknown.
+  locator: What Do We Know About Safety?
+retrieved:
+  at: '2026-12-05'
+  url: https://www.nccih.nih.gov/health/valerian
+  sha256: 237a43341552f87f8d6f1898b43ec178dd98722d7f01a4848c1cb4c708f5f926
+  title: National Center for Complementary and Integrative Health

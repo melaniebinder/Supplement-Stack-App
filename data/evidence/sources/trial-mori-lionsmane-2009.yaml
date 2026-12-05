@@ -1,0 +1,25 @@
+source_id: trial-mori-lionsmane-2009
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '18844328'
+excerpts:
+- supports:
+  - CLM-LM-01
+  quote: At weeks 8, 12 and 16 of the trial, the Yamabushitake group showed significantly increased scores on the cognitive
+    function scale compared with the placebo group.
+  locator: Abstract
+- supports:
+  - CLM-LM-01
+  quote: at week 4 after the termination of the 16 weeks intake, the scores decreased significantly
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/18844328/
+  sha256: 1d7f5bb7efe00965f0c0de4dfb99c2694b7a8eb6d21788a5cd23f3f99142dd55
+  title: 'Improving effects of the mushroom Yamabushitake (Hericium erinaceus) on mild cognitive impairment: a double-blind
+    placebo-controlled clinical trial.'
+  journal: 'Phytotherapy research : PTR'
+  year: '2009'
+  doi: 10.1002/ptr.2634
+  pmid: '18844328'

@@ -1,0 +1,26 @@
+source_id: dailymed-lisinopril
+license: excerpt_only
+retrieve:
+  method: dailymed
+  setid: c3bcfcae-a9ab-4a57-876d-8749ab6c2cff
+excerpts:
+- supports:
+  - INT-040
+  quote: Risk factors for the development of hyperkalemia include renal insufficiency, diabetes mellitus, and the concomitant
+    use of potassium-sparing diuretics, potassium supplements and/or potassium-containing salt substitutes
+  locator: '5 Warnings and Precautions: Hyperkalemia'
+retrieved:
+  at: '2026-12-05'
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c3bcfcae-a9ab-4a57-876d-8749ab6c2cff
+  sha256: 1e958d63eba972eca002fb476faa8c21b610612cbfd6a50fcabe87af4bbe2a86
+  title: 'These highlights do not include all the information needed to use LISINOPRIL TABLETS safely and effectively. See
+    full prescribing information for LISINOPRIL TABLETS
+
+
+    LISINOPRIL tablets, for oral use
+
+
+    Initial U.S. Approval: 1988'
+  setid: c3bcfcae-a9ab-4a57-876d-8749ab6c2cff
+  label_version: '7'
+  label_effective: '20261111'

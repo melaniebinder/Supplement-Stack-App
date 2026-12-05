@@ -1,0 +1,21 @@
+source_id: review-theanine-2020
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '31758301'
+excerpts:
+- supports:
+  - CLM-THE-01
+  quote: supplementation of 200-400 mg/day of L-THE may assist in the reduction of stress and anxiety in people exposed to
+    stressful conditions
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/31758301/
+  sha256: 271b962431ddd841d3edf03db899296f124f96590d1d8e9eefdaa2bb1cc63e03
+  title: 'The Effects of Green Tea Amino Acid L-Theanine Consumption on the Ability to Manage Stress and Anxiety Levels: a
+    Systematic Review.'
+  journal: Plant foods for human nutrition (Dordrecht, Netherlands)
+  year: '2020'
+  doi: 10.1007/s11130-019-00771-5
+  pmid: '31758301'

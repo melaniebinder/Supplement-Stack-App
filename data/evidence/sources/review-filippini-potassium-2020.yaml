@@ -1,0 +1,25 @@
+source_id: review-filippini-potassium-2020
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '32500831'
+excerpts:
+- supports:
+  - CLM-K-01
+  quote: Our findings indicate an adequate intake of potassium is desirable to achieve a lower BP level but suggest excessive
+    potassium supplementation should be avoided, particularly in specific subgroups.
+  locator: Abstract, Conclusions
+- supports:
+  - CLM-K-01
+  quote: The BP increase with high potassium excretion was noted in participants with antihypertensive drug-treated hypertension
+    but not in their untreated counterparts.
+  locator: Abstract, Results
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/32500831/
+  sha256: 2149f90f5af3981df4d9151278af1f5d6485d99605b2f13120bfde2b2355bc9a
+  title: 'Potassium Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials.'
+  journal: Journal of the American Heart Association
+  year: '2020'
+  doi: 10.1161/JAHA.119.015719
+  pmid: '32500831'

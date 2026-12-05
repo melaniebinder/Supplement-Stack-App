@@ -212,7 +212,7 @@ for (const x of load("interactions.yaml").interactions) {
 
 // ---------- Lifestyle alternatives ----------
 const GRADE_RANK = { A: 4, B: 3, C: 2, D: 1 };
-const GOAL_CHIPS = ["sleep", "energy", "stress", "immunity", "heart", "bones", "workout"]; // PRD "Why do you take it?" chips
+const GOAL_CHIPS = ["sleep", "energy", "stress", "immunity", "heart", "bones", "workout", "focus", "skin", "general"]; // PRD "Why do you take it?" chips
 let foodSwapCount = 0, habitCount = 0;
 const swapPreview = [];
 const lsFile = path.join(ROOT, "lifestyle-alternatives.yaml");

@@ -8,6 +8,7 @@ Organized by confidence, not dates. Items move left only once the step before th
 - [ ] Hands-on competitor test with Maya's and Priya's stacks
 - [x] Decide positioning (D-018) and borrowed ideas (D-019)
 - [x] Draft a 30-ingredient pilot knowledge base using the [evidence model](evidence-model.md) ([`data/`](../data/))
+- [x] Expand to 40 supplements: protein, collagen, greens, electrolytes (potassium, sodium), berberine, caffeine/pre-workout, valerian, L-theanine, lion's mane (D-031)
 - [x] Verify every claim, interaction, habit and effect group against retrieved sources, with stored quotes (D-023)
 - [ ] Verify safety notes, reference intakes, timing notes and food amounts (food needs a USDA API key)
 - [x] Validator that enforces the evidence rules in CI

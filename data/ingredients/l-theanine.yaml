@@ -1,0 +1,35 @@
+id: l-theanine
+name: L-theanine
+type: other
+synonyms: [theanine, L-theanine, suntheanine, green tea amino acid]
+forms: [L-theanine]
+reference_intakes: null
+food_sources: [green and black tea (small amounts)]
+effect_groups: []
+recommendable: false
+recommendable_note: Evidence comes from small, short trials.
+timing:
+  best_slot: any
+  take_with: either
+  note: "No meaningful timing effect."
+  sources: [review-theanine-2020]
+claims:
+  - id: CLM-THE-01
+    outcome: Stress and anxiety
+    population: Adults under stressful conditions
+    direction: benefit
+    evidence_grade: C
+    summary: A systematic review of 9 small trials suggests 200–400 mg a day may help reduce stress and anxiety. Larger, longer studies are needed.
+    sources: [review-theanine-2020]
+  - id: CLM-THE-02
+    outcome: Sleep quality
+    population: Healthy adults
+    direction: benefit
+    evidence_grade: C
+    summary: One small 4-week crossover trial (30 people) found improved sleep scores with 200 mg a day.
+    sources: [trial-hidese-theanine-2019]
+safety_notes: []
+sources: [review-theanine-2020]
+status: draft
+reviewed_by: null
+reviewed_at: null

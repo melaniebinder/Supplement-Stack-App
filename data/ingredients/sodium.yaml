@@ -1,0 +1,30 @@
+id: sodium
+name: Sodium (salt)
+type: mineral
+synonyms: [salt, sodium chloride, sodium citrate, electrolytes, electrolyte powder, electrolyte mix]
+forms: [sodium chloride, sodium citrate]
+reference_intakes:
+  population: US adults (Dietary Guidelines / FDA Daily Value)
+  ul: {amount: 2300, unit: mg, applies_to: "the recommended daily limit from all sources; most people already exceed it from food", scope: total}
+food_sources: []
+effect_groups: []
+recommendable: false
+recommendable_note: Most adults already eat more sodium than recommended. Extra sodium only makes sense for heavy, prolonged sweating.
+timing:
+  best_slot: any
+  take_with: either
+  note: "No meaningful timing effect."
+  sources: [fda-sodium]
+claims:
+  - id: CLM-NA-01
+    outcome: Blood pressure
+    population: Adults with and without high blood pressure
+    direction: harm
+    evidence_grade: A
+    summary: A Cochrane review of 34 trials found that modestly reducing salt lowers blood pressure, so sodium from electrolyte drinks adds to a total most people should be lowering.
+    sources: [review-salt-bp-2013]
+safety_notes: []
+sources: [fda-sodium]
+status: draft
+reviewed_by: null
+reviewed_at: null

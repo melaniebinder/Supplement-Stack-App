@@ -32,7 +32,7 @@ effect_groups:
         severity: minor
         evidence_grade: D
         recommendation: More than one supplement in your stack may cause drowsiness.
-    sources: [nccih-melatonin, nccih-ashwagandha]
+    sources: [nccih-melatonin, nccih-ashwagandha, nccih-valerian]
     status: draft
     reviewed_by: null
 

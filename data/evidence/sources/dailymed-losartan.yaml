@@ -1,0 +1,27 @@
+source_id: dailymed-losartan
+license: excerpt_only
+retrieve:
+  method: dailymed
+  setid: 2a7513c4-b73b-46fe-ba86-6e58658cdbc7
+excerpts:
+- supports:
+  - INT-040
+  - SAFETY:potassium
+  quote: Advise patients receiving losartan potassium tablets not to use potassium supplements or salt substitutes containing
+    potassium without consulting their healthcare provider
+  locator: 17 Patient Counseling Information
+retrieved:
+  at: '2026-12-05'
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a7513c4-b73b-46fe-ba86-6e58658cdbc7
+  sha256: 6269135881984bf3847962268eb917c6c2460efbd2009ee68049fab2b2a7b8e5
+  title: 'These highlights do not include all the information needed to use LOSARTAN POTASSIUM TABLETS safely and effectively.
+    See full prescribing information for LOSARTAN POTASSIUM TABLETS.
+
+
+    LOSARTAN POTASSIUM tablets, for oral use
+
+
+    Initial U.S. Approval: 1995'
+  setid: 2a7513c4-b73b-46fe-ba86-6e58658cdbc7
+  label_version: '8'
+  label_effective: '20261110'

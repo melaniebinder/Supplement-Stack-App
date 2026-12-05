@@ -1,0 +1,25 @@
+source_id: study-citizens-protein-2024
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '38579036'
+excerpts:
+- supports:
+  - SAFETY:protein
+  quote: Most protein supplements did not meet the labeled and advertised protein content
+  locator: Abstract
+- supports:
+  - SAFETY:protein
+  quote: many major formulations contained harmful heavy metals such as lead and arsenic, and some featured hepatoxic herbal
+    extracts
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/38579036/
+  sha256: 9ea795357b2e80c65bd7e567eb53e5901065318c542d5c566aa4944bc609394e
+  title: 'Citizens protein project: A self-funded, transparent, and concerning report on analysis of popular protein supplements
+    sold in the Indian market.'
+  journal: Medicine
+  year: '2024'
+  doi: 10.1097/MD.0000000000037724
+  pmid: '38579036'

@@ -1,0 +1,31 @@
+id: valerian
+name: Valerian
+type: botanical
+synonyms: [valerian root, Valeriana officinalis]
+forms: [root extract]
+reference_intakes: null
+food_sources: []
+effect_groups: [sedative, botanical-warfarin]
+recommendable: false
+recommendable_note: The most rigorous trials found no effect on sleep, and sleep guidelines advise against it.
+timing:
+  best_slot: bedtime
+  take_with: either
+  note: "Taken before bed in studies. Don't combine with other sedatives or alcohol."
+  sources: [nccih-valerian]
+claims:
+  - id: CLM-VAL-01
+    outcome: Sleep quality and insomnia
+    population: Adults with poor sleep or insomnia
+    direction: no_effect
+    evidence_grade: B
+    summary: Reviews disagree, but the most rigorous trials found no effect, and the American Academy of Sleep Medicine recommends against valerian for chronic insomnia.
+    sources: [review-valerian-2007, review-valerian-2006, guideline-aasm-insomnia-2017]
+safety_notes:
+  - level: info
+    text: Generally safe for short-term use. Long-term safety is unknown, and stopping abruptly after long use can cause withdrawal symptoms.
+    sources: [nccih-valerian]
+sources: [nccih-valerian]
+status: draft
+reviewed_by: null
+reviewed_at: null

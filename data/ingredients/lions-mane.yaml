@@ -1,0 +1,28 @@
+id: lions-mane
+name: Lion's mane mushroom
+type: botanical
+synonyms: [lion's mane, lions mane, Hericium erinaceus, yamabushitake, mushroom blend, mushroom coffee]
+forms: [fruiting-body powder, extracts]
+reference_intakes: null
+food_sources: [lion's mane is an edible mushroom]
+effect_groups: []
+recommendable: false
+recommendable_note: There's almost no human evidence, and none in healthy people.
+timing:
+  best_slot: any
+  take_with: either
+  note: "No meaningful timing effect."
+  sources: [trial-mori-lionsmane-2009]
+claims:
+  - id: CLM-LM-01
+    outcome: Memory and cognition
+    population: Older adults with mild cognitive impairment
+    direction: benefit
+    evidence_grade: D
+    summary: One small trial (30 people) found improved cognitive scores in older adults with mild cognitive impairment, which faded within 4 weeks of stopping. There are no good trials in healthy people.
+    sources: [trial-mori-lionsmane-2009]
+safety_notes: []
+sources: [trial-mori-lionsmane-2009]
+status: draft
+reviewed_by: null
+reviewed_at: null

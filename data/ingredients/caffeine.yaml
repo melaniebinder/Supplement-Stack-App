@@ -1,0 +1,26 @@
+id: caffeine
+name: Caffeine
+type: other
+synonyms: [caffeine pills, caffeine anhydrous, pre-workout, preworkout, energy pills, guarana]
+forms: [caffeine anhydrous, guarana, green coffee extract]
+reference_intakes:
+  population: Most healthy adults (FDA)
+  ul: {amount: 400, unit: mg, applies_to: "all sources combined, including coffee, tea and energy drinks; not generally associated with negative effects for most adults", scope: total}
+food_sources: []
+effect_groups: []
+recommendable: false
+recommendable_note: Coffee or tea already supply caffeine for most people. Pills and pre-workouts make it easy to stack past 400 mg a day without noticing.
+timing:
+  best_slot: morning
+  take_with: either
+  note: "Avoid it within 6 hours of bedtime: caffeine taken 6 hours before bed still disrupts sleep."
+  sources: [study-caffeine-sleep-2013]
+claims: []
+safety_notes:
+  - level: caution
+    text: The FDA cites 400 mg a day (about two to three 12-ounce coffees) as an amount not generally associated with negative effects for most adults. Supplements count on top of coffee, tea and energy drinks.
+    sources: [fda-caffeine, review-wikoff-caffeine-2017]
+sources: [fda-caffeine]
+status: draft
+reviewed_by: null
+reviewed_at: null

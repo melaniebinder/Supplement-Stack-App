@@ -24,6 +24,7 @@ function slotOptions(takeWith: string[], best: string[]): { slot: SlotId; cost: 
   if (best.includes("wake")) return [{ slot: "wake", cost: 0 }];
   if (best.includes("before_breakfast")) return [{ slot: "before_breakfast", cost: 0 }];
   if (best.includes("bedtime")) return [{ slot: "bedtime", cost: 0 }];
+  if (best.includes("morning")) return [{ slot: "breakfast", cost: 0 }, { slot: "midmorning", cost: 0.1 }, { slot: "lunch", cost: 0.3 }]; // e.g. caffeine: well before bed
   const needsFood = takeWith.some((t) => ["food", "food_with_fat"].includes(t)) || best.includes("with_meal");
   const emptyStrict = takeWith.includes("empty_stomach");
   const emptyPreferred = takeWith.includes("empty_stomach_preferred");
@@ -45,7 +46,7 @@ export function buildSchedule(kb: KB, products: Product[], drugClasses: string[]
   const avoid = flags.filter((f) => f.management.type === "avoid");
   products.forEach((p) => {
     const bad = avoid.find((f) => f.products.includes(p.name));
-    if (bad) { excluded.push({ name: p.name, reason: `Not scheduled: ${bad.title}. Talk to a pharmacist first.` }); return; }
+    if (bad) { excluded.push({ name: p.name, reason: `${p.name} is not in your schedule because of ${bad.title}. Talk to a pharmacist first.` }); return; }
     const ids = [...new Set(p.ingredients.map((r) => r.ingredient))];
     const tw = ids.map((id) => ingMap.get(id)?.timing.take_with ?? "either");
     const bs = ids.map((id) => ingMap.get(id)?.timing.best_slot ?? "any");
@@ -92,16 +93,27 @@ export function buildSchedule(kb: KB, products: Product[], drugClasses: string[]
     return c.ordered ? hb - ha >= c.hours : Math.abs(ha - hb) >= c.hours;
   };
 
-  // Branch and bound over slot assignments (stacks are small).
-  const order = items.map((_, i) => i).sort((a, b) => items[a].options.length - items[b].options.length);
+  // Items with no timing rule simply take their cheapest slot. Only items linked by a rule are searched,
+  // with branch and bound (an optimistic lower bound prunes branches) and a hard effort cap so even a very
+  // large stack can never freeze the page. If the cap is hit, the best schedule found so far is used.
+  const assign: SlotId[] = items.map((it) => it.options.reduce((b, o) => (o.cost < b.cost ? o : b)).slot);
+  const linkedSet = new Set<number>([...constraints.flatMap((c) => [c.a, c.b]), ...together.flat()]);
+  const order = [...linkedSet].sort((a, b) => items[a].options.length - items[b].options.length);
+  const minCost = order.map((i) => Math.min(...items[i].options.map((o) => o.cost)));
+  const restMin = order.map((_, k) => minCost.slice(k).reduce((x, y) => x + y, 0)).concat(0);
   let best = null as SlotId[] | null;
   let bestCost = Infinity;
-  const assign: SlotId[] = new Array(items.length);
-  const assigned = new Set<number>();
-  const togetherCost = () => together.reduce((s, [i, j]) => s + (assigned.has(i) && assigned.has(j) && assign[i] !== assign[j] ? 0.5 : 0), 0);
+  let nodes = 0;
+  const NODE_CAP = 200_000;
+  const assigned = new Set<number>(items.map((_, i) => i).filter((i) => !linkedSet.has(i)));
+  const togetherCost = () => together.reduce((s, [i, j]) => s + (assign[i] !== assign[j] ? 0.5 : 0), 0);
   const search = (k: number, cost: number) => {
-    if (cost >= bestCost) return;
-    if (k === order.length) { best = [...assign]; bestCost = cost + togetherCost(); return; }
+    if (++nodes > NODE_CAP || cost + restMin[k] >= bestCost) return;
+    if (k === order.length) {
+      const total = cost + togetherCost();
+      if (total < bestCost) { best = [...assign]; bestCost = total; }
+      return;
+    }
     const idx = order[k];
     for (const opt of items[idx].options) {
       assign[idx] = opt.slot; assigned.add(idx);
@@ -112,7 +124,7 @@ export function buildSchedule(kb: KB, products: Product[], drugClasses: string[]
   search(0, 0);
 
   const unresolved: string[] = [];
-  const final: SlotId[] = best ?? items.map((it) => it.options[0].slot);
+  const final: SlotId[] = best ?? assign;
   if (!best) for (const c of constraints) if (!satisfied(c, final)) unresolved.push(c.label);
   const entries: ScheduleEntry[] = SLOTS.map((s) => ({
     slot: s.id, label: s.label, time: clock(s.hour),

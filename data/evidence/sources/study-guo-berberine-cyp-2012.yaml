@@ -1,0 +1,21 @@
+source_id: study-guo-berberine-cyp-2012
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '21870106'
+excerpts:
+- supports:
+  - INT-042
+  - SAFETY:berberine
+  quote: Repeated administration of berberine (300 mg, t.i.d., p.o.) decreased CYP2D6, 2C9, and CYP3A4 activities. Drug-drug
+    interactions should be considered when berberine is administered.
+  locator: Abstract, Conclusions
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/21870106/
+  sha256: 2d9011dffc4ed3b1db6108cbb3fafc37ca39b5e4631c46a72a788edd351b7688
+  title: Repeated administration of berberine inhibits cytochromes P450 in humans.
+  journal: European journal of clinical pharmacology
+  year: '2012'
+  doi: 10.1007/s00228-011-1108-2
+  pmid: '21870106'

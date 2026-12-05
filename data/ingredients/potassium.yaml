@@ -1,0 +1,37 @@
+id: potassium
+name: Potassium
+type: mineral
+synonyms: [potassium citrate, potassium chloride, potassium gluconate, electrolytes, electrolyte powder]
+forms: [citrate, chloride, gluconate]
+reference_intakes:
+  population: US adults 19+ (NASEM Dietary Reference Intakes, 2019)
+  ai:
+    - {group: men, amount: 3400, unit: mg}
+    - {group: women, amount: 2600, unit: mg}
+  ul: null
+  notes: No UL is set for healthy people, but high-dose supplements are risky with some blood pressure medications and with kidney disease.
+food_sources: [potatoes, beans, lentils, dried apricots, bananas, spinach, yogurt, salmon]
+effect_groups: []
+recommendable: false
+recommendable_note: Food is the safe way to get more potassium. Supplements can push blood potassium too high with some common medications.
+timing:
+  best_slot: with_meal
+  take_with: food
+  note: "Take with food to reduce stomach upset."
+  sources: [review-filippini-potassium-2020]
+claims:
+  - id: CLM-K-01
+    outcome: Blood pressure
+    population: Adults, especially with high blood pressure
+    direction: benefit
+    evidence_grade: B
+    summary: A dose-response meta-analysis of 32 trials found adequate potassium lowers blood pressure, but the relationship is U-shaped. Very high supplement doses raised blood pressure in people already taking blood pressure medication.
+    sources: [review-filippini-potassium-2020]
+safety_notes:
+  - level: warning
+    text: Potassium supplements and salt substitutes can cause dangerously high blood potassium with ACE inhibitors, ARBs and potassium-sparing diuretics, and in kidney disease.
+    sources: [dailymed-losartan, dailymed-spironolactone]
+sources: [review-filippini-potassium-2020]
+status: draft
+reviewed_by: null
+reviewed_at: null

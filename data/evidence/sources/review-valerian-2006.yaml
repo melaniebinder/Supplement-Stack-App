@@ -1,0 +1,19 @@
+source_id: review-valerian-2006
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '17145239'
+excerpts:
+- supports:
+  - CLM-VAL-01
+  quote: there was evidence of publication bias in this summary measure
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/17145239/
+  sha256: a4781e3c5039a69bac1947f98afbd7db550118eafe2222b35200aea9d3026045
+  title: 'Valerian for sleep: a systematic review and meta-analysis.'
+  journal: The American journal of medicine
+  year: '2006'
+  doi: 10.1016/j.amjmed.2006.02.026
+  pmid: '17145239'

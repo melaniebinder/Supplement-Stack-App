@@ -1,0 +1,24 @@
+source_id: review-aune-fruitveg-2017
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '28338764'
+excerpts:
+- supports:
+  - HAB-GEN-01
+  quote: Fruit and vegetable intakes were associated with reduced risk of cardiovascular disease, cancer and all-cause mortality.
+  locator: Abstract, Conclusions
+- supports:
+  - HAB-GEN-01
+  quote: Reductions in risk were observed up to 800 g/day for all outcomes except cancer (600 g/day).
+  locator: Abstract, Results
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/28338764/
+  sha256: 8f4ba59665a6a7d3c8684df70850d27701064726b646df1691402b84551142e1
+  title: Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic
+    review and dose-response meta-analysis of prospective studies.
+  journal: International journal of epidemiology
+  year: '2017'
+  doi: 10.1093/ije/dyw319
+  pmid: '28338764'

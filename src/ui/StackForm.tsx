@@ -67,7 +67,7 @@ function AddSupplement({ onAdd }: { onAdd: (p: Product) => void }) {
 function AddMulti({ onAdd }: { onAdd: (p: Product) => void }) {
   return (
     <div className="multi">
-      <span className="muted">Multivitamin? Start from a typical one, then edit to match your label:</span>
+      <span className="muted">Multivitamin, greens powder, electrolytes or pre-workout? Start from a typical one, then edit to match your label:</span>
       {kb.templates.map((t) => (
         <button key={t.id} className="chip" onClick={() => onAdd({ name: t.name, ingredients: t.ingredients.map((x) => ({ ...x })) })}>+ {t.name.replace("Typical ", "")}</button>
       ))}
