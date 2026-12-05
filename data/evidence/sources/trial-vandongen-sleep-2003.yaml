@@ -13,6 +13,11 @@ excerpts:
   - HAB-ENERGY-02
   quote: Sleepiness ratings suggest that subjects were largely unaware of these increasing cognitive deficits
   locator: Abstract, Conclusions
+- supports:
+  - HAB-FOCUS-01
+  quote: Chronic restriction of sleep periods to 4 h or 6 h per night over 14 consecutive days resulted in significant cumulative,
+    dose-dependent deficits in cognitive performance on all tasks.
+  locator: Abstract, Results
 retrieved:
   at: '2026-11-22'
   url: https://pubmed.ncbi.nlm.nih.gov/12683469/

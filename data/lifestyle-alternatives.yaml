@@ -170,6 +170,30 @@ food_swaps:
       - {food: "Oatmeal, cooked", serving: "1 cup", amount: 4.0, unit: g fiber}
     sources: [usda-fdc, guideline-dga-2020]
 
+  - ingredient: protein
+    target: rda
+    note: Most adults already exceed this from food. People doing regular resistance training may want about 1.4–2.0 g per kg of body weight, which food can also cover.
+    foods:
+      - {food: "Chicken breast, cooked", serving: "3 oz", amount: 26, unit: g}
+      - {food: "Salmon, cooked", serving: "3 oz", amount: 22, unit: g}
+      - {food: "Tofu, firm", serving: "1/2 cup", amount: 22, unit: g}
+      - {food: "Greek yogurt, plain", serving: "7 oz", amount: 20, unit: g}
+      - {food: "Lentils, cooked", serving: "1 cup", amount: 18, unit: g}
+      - {food: "Eggs, large", serving: "2 eggs", amount: 12.6, unit: g}
+      - {food: "Milk", serving: "1 cup", amount: 8, unit: g}
+    sources: [usda-fdc, study-berryman-protein-intake-2018]
+
+  - ingredient: potassium
+    target: ai
+    foods:
+      - {food: "Dried apricots", serving: "1/2 cup", amount: 755, unit: mg}
+      - {food: "Lentils, cooked", serving: "1 cup", amount: 731, unit: mg}
+      - {food: "Potato, baked, flesh only", serving: "1 medium", amount: 610, unit: mg}
+      - {food: "Kidney beans, canned", serving: "1 cup", amount: 607, unit: mg}
+      - {food: "Banana", serving: "1 medium", amount: 422, unit: mg}
+      - {food: "Milk, 1%", serving: "1 cup", amount: 366, unit: mg}
+    sources: [usda-fdc]
+
 # ---------------------------------------------------------------------------
 # Goals map to the "Why do you take it?" chips.
 # supplements: ingredients people commonly take for this goal, each with the claim ids that describe
@@ -183,6 +207,8 @@ goals:
       - {ingredient: melatonin, claims: [CLM-MEL-02], note: "Jet lag (CLM-MEL-01) is the exception: melatonin is a reasonable choice there."}
       - {ingredient: magnesium, claims: [CLM-MAG-01]}
       - {ingredient: ashwagandha, claims: [CLM-ASH-02]}
+      - {ingredient: valerian, claims: [CLM-VAL-01]}
+      - {ingredient: l-theanine, claims: [CLM-THE-02]}
     habits:
       - id: HAB-SLEEP-01
         rung: lifestyle
@@ -203,6 +229,7 @@ goals:
     supplements:
       - {ingredient: ashwagandha, claims: [CLM-ASH-01]}
       - {ingredient: st-johns-wort, claims: [CLM-SJW-01], note: "Not a self-care option because of major drug interactions. Depression should be managed with a clinician."}
+      - {ingredient: l-theanine, claims: [CLM-THE-01]}
     habits:
       - id: HAB-STRESS-01
         rung: lifestyle
@@ -309,6 +336,7 @@ goals:
       - {ingredient: iron, claims: [], swap: route_to_clinician, note: "Only if testing confirms low iron."}
       - {ingredient: coq10, claims: []}
       - {ingredient: green-tea-extract, claims: []}
+      - {ingredient: greens-blend, claims: []}
     habits:
       - id: HAB-ENERGY-01
         rung: lifestyle
@@ -328,6 +356,8 @@ goals:
     name: Workout and recovery
     supplements:
       - {ingredient: creatine, claims: [CLM-CRE-01]}
+      - {ingredient: protein, claims: [CLM-PROT-01]}
+      - {ingredient: collagen, claims: []}
     habits:
       - id: HAB-WORK-01
         rung: lifestyle
@@ -341,6 +371,45 @@ goals:
         text: "Enough protein from food, spread across meals (about 1.4–2.0 g per kg of body weight per day for people training regularly)."
         evidence_grade: B
         sources: [guideline-issn-protein-2017]
+
+  - id: focus
+    name: Focus and memory
+    supplements:
+      - {ingredient: lions-mane, claims: [CLM-LM-01]}
+      - {ingredient: l-theanine, claims: []}
+    habits:
+      - id: HAB-FOCUS-01
+        rung: lifestyle
+        relation: replaces
+        text: "Protect your sleep (7+ hours). Even moderate, ongoing short sleep impairs attention and memory, often without people noticing."
+        evidence_grade: B
+        sources: [trial-vandongen-sleep-2003]
+    routing_note: "New or worsening memory problems are worth raising with a clinician."
+
+  - id: skin
+    name: Skin, hair and nails
+    supplements:
+      - {ingredient: collagen, claims: [CLM-COL-01]}
+      - {ingredient: biotin, claims: [CLM-BIO-01]}
+    habits:
+      - id: HAB-SKIN-01
+        rung: lifestyle
+        relation: replaces
+        text: "Use a broad-spectrum sunscreen every day. In a 4.5-year trial, daily use slowed visible skin aging."
+        evidence_grade: B
+        sources: [trial-hughes-sunscreen-2013]
+
+  - id: general
+    name: General health
+    supplements:
+      - {ingredient: greens-blend, claims: [CLM-GRN-01]}
+    habits:
+      - id: HAB-GEN-01
+        rung: diet
+        relation: replaces
+        text: "Eat more vegetables and fruit. Risk of heart disease and early death keeps falling up to about 800 g (10 servings) a day."
+        evidence_grade: B
+        sources: [review-aune-fruitveg-2017]
 
 status: draft
 reviewed_by: null

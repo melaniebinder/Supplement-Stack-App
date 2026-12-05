@@ -1,0 +1,22 @@
+source_id: review-berberine-t2d-2022
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '36467075'
+excerpts:
+- supports:
+  - CLM-BER-01
+  - INT-043
+  - INT-044
+  quote: Thirty-seven studies involving 3,048 patients were included in the meta-analysis. The results showed that berberine
+    could reduce FPG (WMD = -0.82 mmol/L, 95% CI (-0.95, -0.70)), HbA1c (WMD = -0.63%
+  locator: Abstract, Results
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/36467075/
+  sha256: 6e0e7e663e1445b4b7fc97e7f6097f9caaae00edfb4ad98ab8c700ea38df3f18
+  title: 'Glucose-lowering effect of berberine on type 2 diabetes: A systematic review and meta-analysis.'
+  journal: Frontiers in pharmacology
+  year: '2022'
+  doi: 10.3389/fphar.2022.1015045
+  pmid: '36467075'

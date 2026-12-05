@@ -1,0 +1,24 @@
+source_id: review-wikoff-caffeine-2017
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '28438661'
+excerpts:
+- supports:
+  - SAFETY:caffeine
+  - RI:caffeine
+  quote: the evidence generally supports that consumption of up to 400 mg caffeine/day in healthy adults is not associated
+    with overt, adverse cardiovascular effects, behavioral effects, reproductive and developmental effects, acute effects,
+    or bone status.
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/28438661/
+  sha256: 7c5634ff5d0cb0a9ebf60b4ad61965da0eb6471da18671ec1629bc29ee91bb2f
+  title: Systematic review of the potential adverse effects of caffeine consumption in healthy adults, pregnant women, adolescents,
+    and children.
+  journal: 'Food and chemical toxicology : an international journal published for the British Industrial Biological Research
+    Association'
+  year: '2017'
+  doi: 10.1016/j.fct.2017.04.002
+  pmid: '28438661'

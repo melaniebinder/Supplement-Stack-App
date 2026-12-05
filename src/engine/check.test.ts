@@ -110,8 +110,29 @@ describe("guardrails", () => {
     const r = check(kb, { products, drug_classes: ["quinolone-antibiotics"] });
     expect(r.schedule.notes.join(" ")).toMatch(/2 hours before or 6 hours after/);
   });
+  it("never schedules caffeine late in the day", () => {
+    const r = check(kb, { products: [{ name: "Caffeine 200 mg", ingredients: [{ ingredient: "caffeine", amount: 200, unit: "mg" }] }], drug_classes: [] });
+    const slot = r.schedule.entries.find((e) => e.items.some((i) => i.name === "Caffeine 200 mg"))!.slot;
+    expect(["breakfast", "midmorning", "lunch"]).toContain(slot);
+  });
+  it("flags caffeine with ciprofloxacin-type antibiotics", () => {
+    const r = check(kb, { products: [{ name: "Pre-workout", ingredients: [{ ingredient: "caffeine", amount: 300, unit: "mg" }] }], drug_classes: ["quinolone-antibiotics"] });
+    expect(r.pharmacist.map((f) => f.id)).toContain("INT-045");
+  });
+  it("treats berberine + immunosuppressants as major", () => {
+    const r = check(kb, { products: [{ name: "Berberine", ingredients: [{ ingredient: "berberine", amount: 1000, unit: "mg" }] }], drug_classes: ["immunosuppressants"] });
+    expect(r.pharmacist.find((f) => f.id === "INT-042")?.severity).toBe("major");
+  });
+  it("schedules a very large stack quickly (no exponential blow-up)", () => {
+    const ids = ["calcium", "iron", "zinc", "magnesium", "vitamin-d", "omega-3", "melatonin", "caffeine", "probiotics", "vitamin-c"];
+    const products = Array.from({ length: 30 }, (_, i) => ({ name: `Product ${i}`, ingredients: [{ ingredient: ids[i % ids.length], amount: 10, unit: "mg" }] }));
+    const t0 = performance.now();
+    const r = check(kb, { products, drug_classes: ["levothyroxine"] });
+    expect(performance.now() - t0).toBeLessThan(2000);
+    expect(r.schedule.entries.length).toBeGreaterThan(0);
+  });
   it("every flag's record has bundled evidence", () => {
-    const r = check(kb, { products: fixtures.flatMap((f: any) => f.products), drug_classes: ["warfarin", "levothyroxine", "serotonergic-drugs", "statins"] });
+    const r = check(kb, { products: fixtures.flatMap((f: any) => f.products), drug_classes: ["warfarin", "levothyroxine", "serotonergic-drugs", "statins", "ace-inhibitors-arbs", "metformin", "potassium-sparing-diuretics", "diabetes-medications", "quinolone-antibiotics", "immunosuppressants"] });
     for (const f of [...r.pharmacist, ...r.timing, ...r.other]) expect(kb.evidence[f.record]?.length, f.record).toBeGreaterThan(0);
   });
 });

@@ -1,0 +1,29 @@
+id: collagen
+name: Collagen
+type: other
+synonyms: [collagen peptides, hydrolyzed collagen, collagen powder, marine collagen, bovine collagen, gelatin]
+forms: [hydrolyzed collagen peptides]
+default_unit: g
+reference_intakes: null
+food_sources: [any protein-rich food (the body builds its own collagen from amino acids)]
+effect_groups: []
+recommendable: false
+recommendable_note: Independent, high-quality trials show no effect on skin aging.
+timing:
+  best_slot: any
+  take_with: either
+  note: "No meaningful timing effect."
+  sources: [review-collagen-skin-2025]
+claims:
+  - id: CLM-COL-01
+    outcome: Skin aging (hydration, elasticity, wrinkles)
+    population: Adults
+    direction: no_effect
+    evidence_grade: B
+    summary: A 2025 meta-analysis of 23 trials found benefits only in industry-funded and low-quality studies. Independent and high-quality trials showed no effect, and the authors concluded there's no clinical evidence to support collagen for skin aging.
+    sources: [review-collagen-skin-2025]
+safety_notes: []
+sources: [review-collagen-skin-2025]
+status: draft
+reviewed_by: null
+reviewed_at: null

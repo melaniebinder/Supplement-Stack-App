@@ -1,0 +1,25 @@
+source_id: review-fv-concentrates-2011
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '22081614'
+excerpts:
+- supports:
+  - CLM-GRN-01
+  quote: daily consumption of FV supplements significantly increased serum concentrations of the major antioxidant provitamins
+    and vitamins found in plant foods
+  locator: Abstract
+- supports:
+  - CLM-GRN-01
+  quote: Mechanistic studies and larger, randomized, placebo-controlled double-blind trials in both healthy and high-risk
+    populations are necessary to better understand the health effects of these supplements.
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/22081614/
+  sha256: 5ef23ca61965d202ed8222939c827bad741a0a9462121a995257d61f1f78adfa
+  title: 'Health effects of mixed fruit and vegetable concentrates: a systematic review of the clinical interventions.'
+  journal: Journal of the American College of Nutrition
+  year: '2011'
+  doi: 10.1080/07315724.2011.10719971
+  pmid: '22081614'

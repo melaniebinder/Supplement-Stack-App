@@ -1,0 +1,21 @@
+source_id: nccih-diabetes-supplements
+license: public_domain
+retrieve:
+  method: html
+  url: https://www.nccih.nih.gov/health/diabetes-and-dietary-supplements
+excerpts:
+- supports:
+  - CLM-BER-01
+  quote: A 2021 review of 46 studies (4,158 participants) showed that berberine may have beneficial effects on lowering blood
+    glucose levels, reducing insulin resistance, and improving lipid metabolism in people with type 2 diabetes.
+  locator: Berberine
+- supports:
+  - INT-043
+  - INT-044
+  quote: Berberine may interact with some medicines, possibly causing unwanted side effects.
+  locator: 'Berberine: safety'
+retrieved:
+  at: '2026-12-05'
+  url: https://www.nccih.nih.gov/health/diabetes-and-dietary-supplements
+  sha256: 89fd1bcc703288434c24f5402ec191765e3e7a3f7888049cabbd8af4b7dd9546
+  title: National Center for Complementary and Integrative Health

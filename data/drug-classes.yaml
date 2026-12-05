@@ -23,3 +23,7 @@ drug_classes:
   - {id: oral-retinoids,         name: "Oral retinoids",                         examples: [isotretinoin, acitretin]}
   - {id: sedatives,              name: "Sedatives and other CNS depressants",    examples: [benzodiazepines, zolpidem, eszopiclone, opioids, sedating antihistamines]}
   - {id: beta-blockers,          name: "Beta-blockers",                          examples: [nadolol, propranolol, metoprolol, atenolol]}
+  - {id: ace-inhibitors-arbs,    name: "ACE inhibitors and ARBs (blood pressure)", examples: [lisinopril, enalapril, ramipril, losartan, valsartan, irbesartan, olmesartan]}
+  - {id: potassium-sparing-diuretics, name: "Potassium-sparing diuretics", examples: [spironolactone, eplerenone, amiloride, triamterene]}
+  - {id: diabetes-medications,   name: "Diabetes medications (other than metformin)", examples: [insulin, glipizide, glimepiride, glyburide, sitagliptin, empagliflozin, semaglutide]}
+

@@ -1,4 +1,4 @@
-# Generic multivitamin templates (PRD "Entering multivitamins", D-017/D-020).
+# Generic multi-ingredient product templates: multivitamins, greens powder, electrolytes, pre-workout (PRD "Entering multivitamins", D-017/D-020).
 # SYNTHETIC "typical" formulas built from common label patterns (~100% Daily Value for most nutrients).
 # They are NOT any real brand. Users are told to edit amounts to match their own label.
 templates:
@@ -60,3 +60,26 @@ templates:
       - {ingredient: zinc, amount: 11, unit: mg}
       - {ingredient: selenium, amount: 55, unit: mcg}
       - {ingredient: iodine, amount: 150, unit: mcg}
+  - id: greens-powder
+    name: Typical greens powder
+    note: Approximate. Blends vary a lot, so edit to match your label. Herbal ingredients in proprietary blends can't be checked individually.
+    ingredients:
+      - {ingredient: greens-blend, amount: 10, unit: g}
+      - {ingredient: vitamin-c, amount: 100, unit: mg}
+      - {ingredient: vitamin-a, amount: 300, unit: mcg RAE, form: beta-carotene}
+      - {ingredient: vitamin-k, amount: 30, unit: mcg}
+      - {ingredient: probiotics, unit: CFU}
+  - id: electrolyte-mix
+    name: Typical electrolyte mix
+    note: Approximate. Edit to match your label. Some brands add much more sodium.
+    ingredients:
+      - {ingredient: sodium, amount: 1000, unit: mg}
+      - {ingredient: potassium, amount: 200, unit: mg}
+      - {ingredient: magnesium, amount: 60, unit: mg}
+  - id: pre-workout
+    name: Typical pre-workout
+    note: Approximate. Caffeine varies widely (often 150–350 mg per scoop), so check your label.
+    ingredients:
+      - {ingredient: caffeine, amount: 300, unit: mg}
+      - {ingredient: creatine, amount: 3000, unit: mg}
+

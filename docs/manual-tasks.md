@@ -22,9 +22,9 @@ Things that need a person: a browser, a credential, a professional, a decision, 
 ## 🟠 Verification Claude can't finish alone
 
 - [ ] **Get a free USDA FoodData Central API key** (sign up at api.data.gov) and give it to Claude through the secure credential prompt (never paste it in chat).
-  - *Unblocks:* verifying all 79 food-swap amounts (13 nutrients). The demo key is rate-limited.
-- [ ] **Check recommended and maximum daily amounts (RDA/AI/UL) by hand** for the 14 ingredients not yet verified. The National Academies reports on NCBI Bookshelf and the NIH ODS fact sheets block automated access but open normally in a browser.
-  - Ingredients: biotin, folate, iodine, iron, magnesium, omega-3, psyllium (fiber), selenium, vitamin A, vitamin B12, vitamin C, vitamin E, vitamin K, zinc.
+  - *Unblocks:* verifying all 92 food-swap amounts (15 nutrients). The demo key is rate-limited.
+- [ ] **Check recommended and maximum daily amounts (RDA/AI/UL) by hand** for the 16 ingredients not yet verified. The National Academies reports on NCBI Bookshelf and the NIH ODS fact sheets block automated access but open normally in a browser.
+  - Ingredients: biotin, folate, iodine, iron, magnesium, omega-3, potassium, protein, psyllium (fiber), selenium, vitamin A, vitamin B12, vitamin C, vitamin E, vitamin K, zinc.
   - *Done when:* for each, you paste the RDA/AI/UL sentence and the page URL into a GitHub issue or this file, and Claude adds it to the evidence store.
   - *Alternative:* attach your computer to a session (Remote Control), and Claude can read the pages through your browser.
 - [ ] **Check the current FDA and EFSA guidance on maximum omega-3 (EPA+DHA) intake** from supplements. The ingredient file says to confirm it before showing a number.
@@ -47,14 +47,14 @@ Things that need a person: a browser, a credential, a professional, a decision, 
 
 ## What's still unverified (snapshot)
 
-Generated from the data on 2026-11-22. Re-run the snippet in `data/evidence/README.md` or `npm run validate` for the live state.
+Generated from the data on 2026-12-05. Run `npm run validate` for the live state.
 
 | Area | Verified | Not yet verified |
 |---|---|---|
-| Claims, interactions, habits, effect groups | **99 / 99** ✅ | — |
-| Safety notes (by ingredient) | 15 / 27 | biotin, calcium, folate, glucosamine, iodine, magnesium, omega-3, psyllium, vitamin A, vitamin C, vitamin D, zinc |
-| Reference intakes (RDA/AI/UL) | 3 / 17 | biotin, folate, iodine, iron, magnesium, omega-3, psyllium, selenium, vitamin A, vitamin B12, vitamin C, vitamin E, vitamin K, zinc |
-| Ingredient timing notes | 1 / 30 (melatonin), plus drug timing for levothyroxine, bisphosphonates, PPIs | the other 29 ingredients |
-| Food-swap amounts | 0 / 79 servings | all 13 nutrients (needs the USDA API key) |
-| Sources | 87 / 114 | 19 NIH ODS pages, LiverTox, 21 CFR 101.81 (eCFR), FDA biotin and intranasal-zinc notices, Japan beni-koji notices, the 2023 melatonin gummy study (no abstract; its finding is verified via NCCIH), USDA FoodData Central, Dietary Guidelines 2020–2025 |
+| Claims, interactions, habits, effect groups | **119 / 119** ✅ | — |
+| Safety notes (by ingredient) | 21 / 33 | biotin, calcium, folate, glucosamine, iodine, magnesium, omega-3, psyllium, vitamin A, vitamin C, vitamin D, zinc |
+| Reference intakes (RDA/AI/UL) | 5 / 21 | biotin, folate, iodine, iron, magnesium, omega-3, potassium, protein, psyllium, selenium, vitamin A, vitamin B12, vitamin C, vitamin E, vitamin K, zinc |
+| Ingredient timing notes | 2 / 40 (melatonin, caffeine), plus drug timing for levothyroxine, bisphosphonates, PPIs | the other 38 ingredients |
+| Food-swap amounts | 0 / 92 servings | all 15 nutrients (needs the USDA API key) |
+| Sources | 113 / 140 | 19 NIH ODS pages, LiverTox, 21 CFR 101.81 (eCFR), FDA biotin and intranasal-zinc notices, Japan beni-koji notices, the 2023 melatonin gummy study (no abstract; its finding is verified via NCCIH), USDA FoodData Central, Dietary Guidelines 2020–2025 |
 | Credentialed review | 0 records | everything |

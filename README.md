@@ -56,7 +56,7 @@ The reasoning behind each choice is in [`docs/decisions.md`](docs/decisions.md).
 
 ## 3. Status
 
-**Stage: 💡 Product spec + draft knowledge base.** The app isn't built yet. A 30-ingredient evidence knowledge base is drafted in [`data/`](data/), with a validator that enforces the evidence rules in CI.
+**Stage: 🧪 Live prototype with a draft, evidence-verified knowledge base.** 40 supplements, from vitamins and minerals to protein and greens powders, electrolytes and pre-workouts, are in [`data/`](data/), with a validator that enforces the evidence rules in CI.
 
 | Area | Status |
 |---|---|
@@ -65,7 +65,7 @@ The reasoning behind each choice is in [`docs/decisions.md`](docs/decisions.md).
 | Evidence model | ✅ Draft |
 | Competitor scan | ✅ Desk research done; hands-on test pending |
 | User interviews | ⏳ Guide written, interviews not started |
-| Knowledge base (30 ingredients, 33 interactions) | 🟡 Evidence-verified (99/99 claims, interactions, habits and groups backed by stored quotes); needs expert review |
+| Knowledge base (40 supplements, 39 interactions) | 🟡 Evidence-verified (119/119 claims, interactions, habits and groups backed by 208 stored quotes); needs expert review |
 | Clickable prototype | 🟡 Live on GitHub Pages: stack check, daily schedule, swaps, evidence quotes, calendar export |
 | Demo | [melaniebinder.github.io/Supplement-Stack-App](https://melaniebinder.github.io/Supplement-Stack-App/) |
 

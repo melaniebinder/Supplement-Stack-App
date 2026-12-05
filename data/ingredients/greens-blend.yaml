@@ -1,0 +1,32 @@
+id: greens-blend
+name: Greens powder blend
+type: botanical
+synonyms: [greens powder, super greens, greens blend, superfood powder, fruit and vegetable concentrate, vegetable powder, spirulina, chlorella, wheatgrass]
+forms: [proprietary blends of dried vegetables, fruits, grasses and algae]
+default_unit: g
+reference_intakes: null
+food_sources: [vegetables and fruit, especially leafy greens, cruciferous vegetables and berries]
+effect_groups: [botanical-warfarin]
+recommendable: false
+recommendable_note: Eating vegetables and fruit has strong evidence. Powders raise some vitamin levels, but there's no evidence they deliver the same health outcomes.
+timing:
+  best_slot: any
+  take_with: either
+  note: "No meaningful timing effect. Check the label for added vitamins, which count toward your totals."
+  sources: [review-fv-concentrates-2011]
+claims:
+  - id: CLM-GRN-01
+    outcome: Vitamin levels and cardiovascular risk markers
+    population: Adults
+    direction: mixed
+    evidence_grade: C
+    summary: Concentrated fruit and vegetable powders raise blood levels of some vitamins and may improve risk markers, but trials are small and varied, and none show effects on health outcomes such as heart disease.
+    sources: [review-fv-concentrates-2011, review-fv-concentrate-cvd-2019]
+safety_notes:
+  - level: caution
+    text: Blends with leafy greens can contain vitamin K, and herbal ingredients vary by product. If you take warfarin, tell your prescriber before starting or stopping one.
+    sources: [dailymed-warfarin]
+sources: [review-fv-concentrates-2011]
+status: draft
+reviewed_by: null
+reviewed_at: null

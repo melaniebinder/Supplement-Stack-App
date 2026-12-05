@@ -1,0 +1,16 @@
+source_id: fda-sodium
+license: public_domain
+retrieve:
+  method: html
+  url: https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet
+excerpts:
+- supports:
+  - RI:sodium
+  - CLM-NA-01
+  quote: the Dietary Guidelines for Americans recommends adults limit sodium intake to less than 2,300 mg per day
+  locator: Sodium in Your Diet
+retrieved:
+  at: '2026-12-05'
+  url: https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet
+  sha256: 90da15fdc0eb88652ee23842f56405eb2117cfda35b1e0b22c89e2bdcdeb649e
+  title: Sodium in Your Diet | FDA

@@ -9,6 +9,11 @@ excerpts:
   quote: We suggest that clinicians not use melatonin as a treatment for sleep onset or sleep maintenance insomnia (versus
     no treatment) in adults. (WEAK).
   locator: Abstract, Recommendations
+- supports:
+  - CLM-VAL-01
+  quote: We suggest that clinicians not use valerian as a treatment for sleep onset or sleep maintenance insomnia (versus
+    no treatment) in adults. (WEAK).
+  locator: Abstract, Recommendations
 retrieved:
   at: '2026-11-22'
   url: https://pubmed.ncbi.nlm.nih.gov/27998379/

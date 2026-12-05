@@ -1,0 +1,31 @@
+id: berberine
+name: Berberine
+type: botanical
+synonyms: [berberine HCl, berberine hydrochloride, barberry, goldthread, Oregon grape, "nature's Ozempic"]
+forms: [berberine hydrochloride]
+reference_intakes: null
+food_sources: []
+effect_groups: [botanical-warfarin]
+recommendable: false
+recommendable_note: It acts on blood sugar like a medication and changes how several drugs are processed, so it belongs in a conversation with your clinician.
+timing:
+  best_slot: with_meal
+  take_with: food
+  note: "Usually taken with meals in trials. Several doses a day are common."
+  sources: [review-berberine-t2d-2022]
+claims:
+  - id: CLM-BER-01
+    outcome: Blood sugar (fasting glucose, HbA1c)
+    population: Adults with type 2 diabetes
+    direction: benefit
+    evidence_grade: B
+    summary: A meta-analysis of 37 trials (3,048 patients) found berberine lowered HbA1c by about 0.6 percentage points. Many trials were small and from a single region.
+    sources: [review-berberine-t2d-2022, nccih-diabetes-supplements]
+safety_notes:
+  - level: warning
+    text: Berberine slows several of the liver enzymes that clear medications (CYP2D6, 2C9, 3A4), so it can raise the levels of other drugs.
+    sources: [study-guo-berberine-cyp-2012]
+sources: [nccih-diabetes-supplements]
+status: draft
+reviewed_by: null
+reviewed_at: null

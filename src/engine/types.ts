@@ -8,7 +8,7 @@ export interface UL { amount: number; unit: string; applies_to: string; scope: "
 export interface Claim { id: string; outcome: string; population: string; direction: "benefit" | "no_effect" | "harm" | "mixed"; evidence_grade: Grade; summary: string; sources: string[] }
 export interface Timing { best_slot: string; take_with: string; note: string; sources: string[] }
 export interface Ingredient {
-  id: string; name: string; type: string; synonyms: string[];
+  id: string; name: string; type: string; synonyms: string[]; default_unit?: string;
   reference_intakes: null | { rda?: IntakeRow[]; ai?: IntakeRow[]; ul: UL | null; notes?: string };
   unit_conversions?: { from: string; to: string; factor: number }[];
   food_sources: string[];
@@ -36,7 +36,7 @@ export interface KB {
 }
 
 // ---------- engine input ----------
-export type GoalId = "sleep" | "energy" | "stress" | "immunity" | "heart" | "bones" | "workout" | "doctor" | "unsure";
+export type GoalId = "sleep" | "energy" | "stress" | "immunity" | "heart" | "bones" | "workout" | "focus" | "skin" | "general" | "doctor" | "unsure";
 export interface ProductIngredient { ingredient: string; amount?: number; unit?: string; form?: string }
 export interface Product { name: string; why?: GoalId; monthly_cost?: number; ingredients: ProductIngredient[] }
 export interface Profile { age?: number; sex?: "female" | "male"; screening?: { pregnant_or_breastfeeding?: boolean; under_18?: boolean; kidney_disease?: boolean; liver_disease?: boolean } }

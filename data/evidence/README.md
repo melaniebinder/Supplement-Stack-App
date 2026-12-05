@@ -2,7 +2,7 @@
 
 The evidence behind every claim, interaction, habit and effect group, stored so anyone can re-check it.
 
-> **Status (Nov 2026):** all **99/99** claims, interactions, habits and effect groups are backed by at least one **verbatim quote** from a retrieved primary or authoritative source (168 quotes from 87 sources). Records are still `draft` until a credentialed reviewer signs off. Not medical advice.
+> **Status (Dec 2026):** all **119/119** claims, interactions, habits and effect groups are backed by at least one **verbatim quote** from a retrieved primary or authoritative source (208 quotes from 113 sources). Records are still `draft` until a credentialed reviewer signs off. Not medical advice.
 
 ## What's stored
 
@@ -76,11 +76,21 @@ Reading every source against our records led to these corrections (details in [`
 | **Removed:** probiotics + antibiotics "2 hours apart" (INT-032) | minor | **removed**, no source found |
 | **Bleeding-risk group** | included fish oil, turmeric | fish oil removed (VITAL: no excess bleeding at 1 g/day), turmeric removed (no source). New **botanical + warfarin** group from the warfarin label |
 
+## December 2026: 10 more supplements
+
+Protein powder, collagen, greens powder, potassium, sodium, berberine, caffeine, valerian, L-theanine and lion's mane were added the same way: primary sources retrieved, verbatim quotes stored, and the validator blocking release until all 20 new claims, interactions and habits were backed. Notable findings:
+- **Collagen:** benefits appear only in industry-funded and low-quality trials. The 2025 meta-analysis concludes there's no clinical evidence for skin aging.
+- **Valerian:** the most rigorous trials show no effect, and the AASM advises against it.
+- **Potassium:** blood-pressure benefit is U-shaped. Supplements with ACE inhibitors, ARBs or spironolactone risk severe hyperkalemia (FDA labels), so electrolyte mixes with potassium are held out of the schedule for those users.
+- **Berberine:** a real blood-sugar effect, but it inhibits CYP2D6/2C9/3A4 and raised cyclosporine levels in transplant patients.
+- **Caffeine:** the FDA's 400 mg/day for most adults is used as the limit, and ciprofloxacin raises caffeine levels (label).
+- **Protein:** supplements help a little with resistance training, but most US adults already exceed protein needs from food.
+
 ## Not yet verified (next phase)
 
 | Data | Coverage now | Plan |
 |---|---|---|
-| Safety notes (39 across 27 ingredients) | 15 ingredients have ≥1 verified safety quote | Extend `supports: SAFETY:*` and give safety notes ids |
-| Reference intakes (RDA/AI/UL, 30 ingredients) | calcium, vitamin D, vitamin B6 | National Academies reports (if accessible) or PubMed-indexed DRI summaries |
+| Safety notes (45 across 33 ingredients) | 21 ingredients have ≥1 verified safety quote | Extend `supports: SAFETY:*` and give safety notes ids |
+| Reference intakes (RDA/AI/UL, 21 ingredients) | caffeine, calcium, sodium, vitamin B6, vitamin D | National Academies reports (if accessible) or PubMed-indexed DRI summaries |
 | Ingredient timing notes | melatonin, plus drug timing for levothyroxine, bisphosphonates, PPIs | Drug labels and absorption studies |
 | Food amounts (79 servings) | none | USDA FoodData Central API (needs an API key; the demo key is rate-limited) |

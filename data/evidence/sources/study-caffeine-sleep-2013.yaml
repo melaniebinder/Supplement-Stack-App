@@ -9,6 +9,10 @@ excerpts:
   quote: caffeine taken 6 hours before bedtime has important disruptive effects on sleep and provides empirical support for
     sleep hygiene recommendations to refrain from substantial caffeine use for a minimum of 6 hours prior to bedtime.
   locator: Abstract, Conclusion
+- supports:
+  - TIMING:caffeine
+  quote: caffeine taken 6 hours before bedtime has important disruptive effects on sleep
+  locator: Abstract, Conclusion
 retrieved:
   at: '2026-11-22'
   url: https://pubmed.ncbi.nlm.nih.gov/24235903/

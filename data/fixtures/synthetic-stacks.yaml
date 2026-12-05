@@ -131,3 +131,86 @@ fixtures:
         - {apart: [calcium, iron], min_gap_hours: 2, from: INT-001}
       schedule_excludes: [st-johns-wort]   # "avoid" items aren't scheduled; they appear under "Talk to a pharmacist first"
 
+
+  - id: FX-004
+    persona: Sam, 52, on blood pressure and diabetes medication
+    profile: {age: 52, sex: male, screening: {pregnant_or_breastfeeding: false, under_18: false, kidney_disease: false, liver_disease: false}}
+    drug_classes: [ace-inhibitors-arbs, metformin]
+    products:
+      - name: Greens powder
+        why: general
+        ingredients:
+          - {ingredient: greens-blend, amount: 10, unit: g}
+          - {ingredient: vitamin-c, amount: 100, unit: mg}
+          - {ingredient: vitamin-a, amount: 300, unit: mcg RAE, form: beta-carotene}
+          - {ingredient: vitamin-k, amount: 30, unit: mcg}
+          - {ingredient: probiotics, unit: CFU}
+      - name: Electrolyte mix
+        ingredients:
+          - {ingredient: sodium, amount: 1000, unit: mg}
+          - {ingredient: potassium, amount: 200, unit: mg}
+          - {ingredient: magnesium, amount: 60, unit: mg}
+      - name: Berberine 1000 mg
+        ingredients:
+          - {ingredient: berberine, amount: 1000, unit: mg}
+      - name: Collagen 10 g
+        why: skin
+        ingredients:
+          - {ingredient: collagen, amount: 10, unit: g}
+    expected:
+      interactions: [INT-040, INT-044]     # potassium + ACE inhibitor/ARB (major), berberine + metformin (minor)
+      suppressed_within_product: []
+      group_flags: []
+      ul_flags: []
+      overlaps: []
+      route_to_pharmacist: true
+      schedule_excludes: [potassium]      # the electrolyte mix is held back until a pharmacist says it's OK
+      swaps:
+        - {product: "Greens powder", kind: habit, goal: general, habits: [HAB-GEN-01]}
+        - {product: "Collagen 10 g", kind: habit, goal: skin, habits: [HAB-SKIN-01]}
+
+  - id: FX-005
+    persona: Jordan, 28, gym-goer with a big stack
+    profile: {age: 28, sex: male, screening: {pregnant_or_breastfeeding: false, under_18: false, kidney_disease: false, liver_disease: false}}
+    drug_classes: []
+    products:
+      - name: Whey protein 50 g
+        why: workout
+        ingredients:
+          - {ingredient: protein, amount: 50, unit: g}
+      - name: Pre-workout
+        why: workout
+        ingredients:
+          - {ingredient: caffeine, amount: 300, unit: mg}
+          - {ingredient: creatine, amount: 3000, unit: mg}
+      - name: Caffeine 200 mg
+        why: energy
+        ingredients:
+          - {ingredient: caffeine, amount: 200, unit: mg}
+      - name: Valerian 500 mg
+        why: sleep
+        ingredients:
+          - {ingredient: valerian, amount: 500, unit: mg}
+      - name: L-theanine 200 mg
+        why: focus
+        ingredients:
+          - {ingredient: l-theanine, amount: 200, unit: mg}
+      - name: Lion's mane 1000 mg
+        why: focus
+        ingredients:
+          - {ingredient: lions-mane, amount: 1000, unit: mg}
+    expected:
+      interactions: []
+      suppressed_within_product: []
+      group_flags: []
+      ul_flags:
+        - {ingredient: caffeine, total: 500, ul: 400, unit: mg}
+      overlaps: [caffeine]
+      route_to_pharmacist: false
+      schedule_constraints:
+        - {slot_of: valerian, slot: bedtime}
+      swaps:
+        - {product: "Whey protein 50 g", kind: food, ingredient: protein}      # most adults already exceed protein needs from food
+        - {product: "Valerian 500 mg", kind: habit, goal: sleep, habits: [HAB-SLEEP-01, HAB-SLEEP-02]}
+        - {product: "L-theanine 200 mg", kind: habit, goal: focus, habits: [HAB-FOCUS-01]}
+        - {product: "Lion's mane 1000 mg", kind: habit, goal: focus, habits: [HAB-FOCUS-01]}

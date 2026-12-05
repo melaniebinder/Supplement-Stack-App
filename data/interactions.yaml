@@ -438,3 +438,83 @@ interactions:
     sources: [nccih-ashwagandha]
     status: draft
     reviewed_by: null
+
+  # ---------------- Added Dec 2026 (batch 2) ----------------
+  - id: INT-040
+    a: ingredient/potassium
+    b: drug_class/ace-inhibitors-arbs
+    severity: major
+    effect: increases_risk
+    mechanism: ACE inhibitors and ARBs raise blood potassium. Adding potassium supplements or potassium salt substitutes can push it dangerously high (hyperkalemia).
+    recommendation: Don't take potassium supplements or electrolyte mixes with added potassium without talking to your prescriber or pharmacist.
+    evidence_grade: B
+    management: {type: avoid}
+    sources: [dailymed-losartan, dailymed-lisinopril]
+    status: draft
+    reviewed_by: null
+
+  - id: INT-041
+    a: ingredient/potassium
+    b: drug_class/potassium-sparing-diuretics
+    severity: major
+    effect: increases_risk
+    mechanism: These diuretics make the body hold on to potassium. Adding potassium supplements can cause severe hyperkalemia.
+    recommendation: Don't take potassium supplements with these medicines unless your prescriber tells you to.
+    evidence_grade: B
+    management: {type: avoid}
+    sources: [dailymed-spironolactone]
+    status: draft
+    reviewed_by: null
+
+  - id: INT-042
+    a: ingredient/berberine
+    b: drug_class/immunosuppressants
+    severity: major
+    effect: increases_risk
+    mechanism: Berberine slows the enzyme (CYP3A4) that clears cyclosporine, and raised cyclosporine levels in transplant patients.
+    recommendation: Don't take berberine with transplant or immune-suppressing medicines without talking to your transplant team or pharmacist.
+    evidence_grade: B
+    management: {type: avoid}
+    sources: [study-berberine-cyclosporine-2005, study-guo-berberine-cyp-2012]
+    status: draft
+    reviewed_by: null
+
+  - id: INT-043
+    a: ingredient/berberine
+    b: drug_class/diabetes-medications
+    severity: moderate
+    effect: increases_risk
+    mechanism: Berberine lowers blood sugar, which may add to the effect of diabetes medicines such as insulin and sulfonylureas, and it can change how some drugs are processed.
+    recommendation: Talk to your prescriber or pharmacist before combining. Blood sugar may need closer monitoring.
+    evidence_grade: C
+    management: {type: monitor}
+    sources: [review-berberine-t2d-2022, nccih-diabetes-supplements]
+    status: draft
+    reviewed_by: null
+
+  - id: INT-044
+    a: ingredient/berberine
+    b: drug_class/metformin
+    severity: minor
+    effect: increases_risk
+    mechanism: Both lower blood sugar, and berberine may interact with some medicines.
+    recommendation: Tell your prescriber or pharmacist if you add berberine to metformin.
+    evidence_grade: C
+    management: {type: monitor}
+    sources: [nccih-diabetes-supplements, review-berberine-t2d-2022]
+    status: draft
+    reviewed_by: null
+
+  - id: INT-045
+    a: ingredient/caffeine
+    b: drug_class/quinolone-antibiotics
+    severity: moderate
+    effect: increases_risk
+    mechanism: Ciprofloxacin slows caffeine clearance, so caffeine can build up and its effects can increase.
+    recommendation: Cut back on caffeine supplements while taking the antibiotic, and ask your pharmacist.
+    evidence_grade: B
+    management: {type: consult}
+    sources: [dailymed-ciprofloxacin]
+    status: draft
+    reviewed_by: null
+

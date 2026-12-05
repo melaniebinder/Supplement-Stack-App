@@ -1,0 +1,19 @@
+source_id: trial-hughes-sunscreen-2013
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '23732711'
+excerpts:
+- supports:
+  - HAB-SKIN-01
+  quote: Regular sunscreen use retards skin aging in healthy, middle-aged men and women.
+  locator: Abstract, Conclusion
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/23732711/
+  sha256: 68c97e2319bf38287e1cd291183094223556ab6fb41c7757bbfb8925ea27ee76
+  title: 'Sunscreen and prevention of skin aging: a randomized trial.'
+  journal: Annals of internal medicine
+  year: '2013'
+  doi: 10.7326/0003-4819-158-11-201306040-00002
+  pmid: '23732711'

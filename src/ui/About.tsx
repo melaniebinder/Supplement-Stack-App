@@ -35,8 +35,8 @@ const FAQ = [
   { q: "Is this medical advice?", a: "No. It's a prototype that summarizes published evidence to help you have a better conversation with your pharmacist or doctor. Don't start, stop or change anything without them." },
   { q: "Where does the evidence come from?", a: "Randomized trials, Cochrane and other systematic reviews, clinical guidelines (such as USPSTF and the American Academy of Sleep Medicine), FDA drug labels and NIH resources. Every quote is stored and re-checked automatically against its source." },
   { q: "Has a professional reviewed it?", a: "Not yet, which is why it's labeled draft. Every claim is sourced, but a pharmacist and a dietitian still need to sign off before it's ready for real-world use." },
-  { q: "Why only some supplements?", a: `The starter set covers ${kb.ingredients.length} of the most commonly used vitamins, minerals and botanicals. More will be added the same way: sourced, graded and verified first.` },
-  { q: "What about my multivitamin?", a: "Start from a typical women's, men's or 50+ formula and edit the amounts to match your label. Photo scanning of the Supplement Facts panel is planned." },
+  { q: "Which supplements are covered?", a: `It covers ${kb.ingredients.length} of the most commonly used supplements: vitamins, minerals, botanicals, protein and greens powders, electrolytes and pre-workouts. More will be added the same way: sourced, graded and verified first.` },
+  { q: "What about multivitamins, greens powders or pre-workouts?", a: "Start from a typical multivitamin, greens powder, electrolyte mix or pre-workout and edit the amounts to match your label. Photo scanning of the Supplement Facts panel is planned." },
 ];
 
 export function About({ onStart, onExample }: { onStart: () => void; onExample: (id: string) => void }) {

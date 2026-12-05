@@ -1,0 +1,21 @@
+source_id: study-berryman-protein-intake-2018
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '29931213'
+excerpts:
+- supports:
+  - CLM-PROT-02
+  - FOOD:protein
+  quote: The majority of the US population exceeds minimum recommendations for protein intake.
+  locator: Abstract, Conclusions
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/29931213/
+  sha256: 2c38d688d6132e52c76b5a205b0e7399cacf43147c3eb6c77be824e86b623552
+  title: 'Protein intake trends and conformity with the Dietary Reference Intakes in the United States: analysis of the National
+    Health and Nutrition Examination Survey, 2001-2014.'
+  journal: The American journal of clinical nutrition
+  year: '2018'
+  doi: 10.1093/ajcn/nqy088
+  pmid: '29931213'

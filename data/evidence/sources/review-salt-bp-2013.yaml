@@ -1,0 +1,21 @@
+source_id: review-salt-bp-2013
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '23558162'
+excerpts:
+- supports:
+  - CLM-NA-01
+  quote: A modest reduction in salt intake for four or more weeks causes significant and, from a population viewpoint, important
+    falls in blood pressure in both hypertensive and normotensive individuals
+  locator: Abstract, Conclusions
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/23558162/
+  sha256: 83b9a142d63f30e46cf15ee989402db8b3417166ee8433708797370d45fea2ab
+  title: 'Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised
+    trials.'
+  journal: BMJ (Clinical research ed.)
+  year: '2013'
+  doi: 10.1136/bmj.f1325
+  pmid: '23558162'

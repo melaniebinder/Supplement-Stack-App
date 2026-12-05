@@ -1,0 +1,21 @@
+source_id: trial-hidese-theanine-2019
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '31623400'
+excerpts:
+- supports:
+  - CLM-THE-02
+  quote: The PSQI subscale scores for sleep latency, sleep disturbance, and use of sleep medication reduced after L-theanine
+    administration, compared to the placebo administration
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/31623400/
+  sha256: 50a909f8956d0cb6f1343c731436a08f4c5e68ef2a5cc605f9cb2f99b4dcb2b3
+  title: 'Effects of L-Theanine Administration on Stress-Related Symptoms and Cognitive Functions in Healthy Adults: A Randomized
+    Controlled Trial.'
+  journal: Nutrients
+  year: '2019'
+  doi: 10.3390/nu11102362
+  pmid: '31623400'

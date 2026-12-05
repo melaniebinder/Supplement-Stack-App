@@ -133,6 +133,11 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Chose** an About page inside the prototype (hash route `#/about`, same design), **over** a separate marketing site.
 **Why:** One link to share explains the product and lets people try it immediately. Every number on the page (supplements, interactions, verified sources, stored quotes) is read from the live dataset, so the marketing can't overstate what's built. Hash routing works on GitHub Pages without server rewrites.
 
+### D-031 · Expand to 40 supplements, including sports and wellness powders ✅
+**Chose** to add protein powder, collagen, greens powders, electrolytes (potassium, sodium), berberine, caffeine/pre-workout, valerian, L-theanine and lion's mane, with three new drug classes (ACE inhibitors/ARBs, potassium-sparing diuretics, other diabetes medications), three new goals (focus; skin, hair and nails; general health) and templates for greens, electrolyte and pre-workout products.
+**Why:** These are among the best-selling products, and they fit the "you probably don't need this" positioning (D-018). Several carry real safety value: potassium with blood-pressure drugs, berberine with transplant and diabetes drugs, and stacked caffeine. Every new claim went through the same evidence process, and the validator blocked release until all 20 new records were backed by verified quotes.
+**Also:** the schedule solver now searches only items linked by a timing rule and has an effort cap, after a 20-product test stack exposed exponential slow-down.
+
 ---
 
 _Template for new entries:_

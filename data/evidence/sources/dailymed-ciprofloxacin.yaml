@@ -10,6 +10,14 @@ excerpts:
     binders (for example, sevelamer, lanthanum carbonate) or sucralfate; Videx ® (didanosine) chewable/buffered tablets or
     pediatric powder for oral solution; other highly buffered drugs; or other products containing calcium, iron or zinc.
   locator: 2 Dosage and Administration
+- supports:
+  - INT-045
+  quote: Inform patients that ciprofloxacin may increase the effects of caffeine.
+  locator: 17 Patient Counseling Information
+- supports:
+  - INT-045
+  quote: There is a possibility of caffeine accumulation when products containing caffeine are consumed while taking quinolones.
+  locator: Patient Information
 retrieved:
   at: '2026-11-22'
   url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5723eaf9-8659-4730-b792-4e4c33690ccb

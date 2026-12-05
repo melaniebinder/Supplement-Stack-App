@@ -1,0 +1,26 @@
+source_id: review-morton-protein-2018
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '28698222'
+excerpts:
+- supports:
+  - CLM-PROT-01
+  quote: Dietary protein supplementation significantly enhanced changes in muscle strength and size during prolonged RET in
+    healthy adults.
+  locator: Abstract, Summary/Conclusion
+- supports:
+  - CLM-PROT-01
+  quote: With protein supplementation, protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute RET-induced
+    gains in FFM.
+  locator: Abstract, Summary/Conclusion
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/28698222/
+  sha256: 237e66e773427b1d5fcfa5301ced99b7d7e2d66c4a5208273569df69e3fd4ff0
+  title: A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced
+    gains in muscle mass and strength in healthy adults.
+  journal: British journal of sports medicine
+  year: '2018'
+  doi: 10.1136/bjsports-2017-097608
+  pmid: '28698222'

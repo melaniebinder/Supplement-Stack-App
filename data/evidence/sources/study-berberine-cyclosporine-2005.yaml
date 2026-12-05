@@ -1,0 +1,21 @@
+source_id: study-berberine-cyclosporine-2005
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '16133554'
+excerpts:
+- supports:
+  - INT-042
+  quote: The BBR can markedly elevate the blood concentration of CsA in renal-transplant recipients in both clinical and pharmacokinetic
+    studies.
+  locator: Abstract, Conclusion
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/16133554/
+  sha256: 039bb538d59f6aee3b69aebddbf6d85b89fc9005bf5455e1cc72deca6deeaaa4
+  title: 'Effects of berberine on the blood concentration of cyclosporin A in renal transplanted recipients: clinical and
+    pharmacokinetic study.'
+  journal: European journal of clinical pharmacology
+  year: '2005'
+  doi: 10.1007/s00228-005-0952-3
+  pmid: '16133554'

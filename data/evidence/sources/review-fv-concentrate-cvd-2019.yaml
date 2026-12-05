@@ -1,0 +1,21 @@
+source_id: review-fv-concentrate-cvd-2019
+license: excerpt_only
+retrieve:
+  method: pubmed
+  pmid: '31717327'
+excerpts:
+- supports:
+  - CLM-GRN-01
+  quote: The present results suggest a positive and significant role of FV concentrate supplementation on select parameters
+    known to affect the risk of NCDs.
+  locator: Abstract
+retrieved:
+  at: '2026-12-05'
+  url: https://pubmed.ncbi.nlm.nih.gov/31717327/
+  sha256: 9009df75a3737e68bd49c338bbd9e368e0200a1c17208f3852c7a3c3399c4768
+  title: 'Fruit and Vegetable Concentrate Supplementation and Cardiovascular Health: A Systematic Review from a Public Health
+    Perspective.'
+  journal: Journal of clinical medicine
+  year: '2019'
+  doi: 10.3390/jcm8111914
+  pmid: '31717327'

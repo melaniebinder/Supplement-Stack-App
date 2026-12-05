@@ -10,6 +10,9 @@ picklist:
   - {label: "Statin (cholesterol)", drug_class: statins}
   - {label: "Acid reducer: omeprazole, pantoprazole… (PPI)", drug_class: ppis}
   - {label: "Metformin", drug_class: metformin}
+  - {label: "Other diabetes medication (insulin, glipizide, semaglutide…)", drug_class: diabetes-medications}
+  - {label: "Blood pressure: lisinopril, losartan, valsartan… (ACE inhibitor or ARB)", drug_class: ace-inhibitors-arbs}
+  - {label: "Spironolactone, eplerenone, amiloride, triamterene", drug_class: potassium-sparing-diuretics}
   - {label: "Water pill: hydrochlorothiazide, chlorthalidone", drug_class: thiazide-diuretics}
   - {label: "Antibiotic: ciprofloxacin, levofloxacin", drug_class: quinolone-antibiotics}
   - {label: "Antibiotic: doxycycline, minocycline", drug_class: tetracycline-antibiotics}
