@@ -10,6 +10,21 @@
 
 ---
 
+## Why I built this
+
+Everywhere I looked, someone was selling one more supplement, when for most people,
+food already covers what they need. Then I started taking thyroid medication, and my
+pharmacist warned me that some of the supplements I took could interfere with it,
+something no supplement label or app had ever mentioned.
+
+So I built the tool I wanted: one that checks supplements *and* medications together,
+tells you plainly when you probably don't need something, and shows the evidence behind
+every answer instead of asking you to trust it.
+
+Those two moments became the product's core bets: **food and habits first** ([D-002](docs/decisions.md)),
+**no selling supplements** ([D-003](docs/decisions.md)), and a **daily schedule** that keeps things like
+thyroid medication and iron or calcium safely apart ([D-013](docs/decisions.md)).
+
 ## 1. The problem
 
 Most adults in the US take at least one dietary supplement, and many take several. People build these "stacks" from podcasts, social media, friends, and store shelves. Hardly anyone checks them as a whole.
