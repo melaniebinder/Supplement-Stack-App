@@ -68,6 +68,7 @@ The reasoning behind each choice is in [`docs/decisions.md`](docs/decisions.md).
 | Knowledge base (40 supplements, 39 interactions) | 🟡 Evidence-verified (119/119 claims, interactions, habits and groups backed by 208 stored quotes); needs expert review |
 | Clickable prototype | 🟡 Live on GitHub Pages: stack check, daily schedule, swaps, evidence quotes, calendar export |
 | Demo | [melaniebinder.github.io/Supplement-Stack-App](https://melaniebinder.github.io/Supplement-Stack-App/) |
+| iOS app | 🟡 Scaffold + first flow in [`mobile/`](mobile/) (Expo, sharing the same engine and data). Runs in the iOS Simulator. See [docs/mobile.md](docs/mobile.md) |
 
 ## 4. Metrics: how we'd know it's working
 
@@ -103,14 +104,15 @@ npm run dev        # run the app locally
 │   ├── decisions.md        decision log
 │   ├── roadmap.md          now / next / later
 │   ├── manual-tasks.md     things that need a person (reviewer, API key, interviews)
+│   ├── mobile.md           iOS app spec and phases
 │   └── research/
 │       ├── competitor-scan.md
 │       └── interview-guide.md
-├── data/                   knowledge base (YAML) + synthetic test stacks
-├── scripts/                validate-data.mjs
-├── design/
-│   └── wireframes.md
-└── src/                    (added once building starts)
+├── data/                   knowledge base (YAML), evidence store, synthetic test stacks
+├── scripts/                validator, evidence fetcher, knowledge-base builder
+├── design/                 wireframes, screenshot
+├── src/                    web app: engine (shared with iOS) + UI
+└── mobile/                 iOS app (Expo / React Native), shares src/engine and the data
 ```
 
 ## Data and privacy notes

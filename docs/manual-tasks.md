@@ -36,6 +36,13 @@ Things that need a person: a browser, a credential, a professional, a decision, 
 - [ ] **Run 8–10 user interviews** ([guide](research/interview-guide.md)). Store only paraphrased, coded notes (P01, P02…) in `docs/research/interviews/`.
 - [ ] **Test the 20-label photo-scan spike** once the prototype exists. This is a launch gate (D-020).
 
+## 📱 iOS app
+
+- [ ] **Run the iOS app on your Mac** (about 10 min): `npm install` at the repo root, then `cd mobile && npm install && npm run ios`. Try all 5 examples in the Simulator, in light and dark mode (Settings → Developer → Dark Appearance).
+- [ ] **Take Simulator screenshots for the README** (Cmd+S in the Simulator) and add them to `design/ios/`.
+- [ ] **Optional: try it on your iPhone** with Expo Go (scan the QR code from `npm start`, same Wi-Fi).
+- [ ] **Decide the open questions** in [mobile.md](mobile.md): app icon, saving your stack on the phone, schedule notifications.
+
 ## 🟢 Housekeeping
 
 - [x] **Turn on GitHub Pages:** repo Settings → Pages → Build and deployment → Source: **GitHub Actions**. The deploy workflow runs on every push to `main`. Without this setting it fails at the deploy step. The repo must be public on a free plan.
