@@ -38,6 +38,12 @@ npm run ios        # builds the knowledge base, starts Expo, and opens the iOS S
 
 **Testing the scan:** on an iPhone (Expo Go is fine), tap the box, then *Scan Text* above the keyboard (or long-press → *Scan Text*). In the Simulator there's no real camera, so paste a label's text or tap *Try a sample label*. Live Text needs iPhone XS or newer.
 
+## App icon
+
+![The app icon at home-screen sizes](../design/icon/preview.png)
+
+Drawn as SVG in [`design/icon/app-icon.svg`](../design/icon/app-icon.svg) (D-036). `assets/icon.png` is the 1024×1024 iOS icon. The splash screen uses the pills on warm paper, and light/dark follow the system setting.
+
 ## How sharing works
 
 - `src/kb.ts` imports `../src/engine` (the TypeScript engine and the shared form helpers in `presentation.ts`) and `../src/generated/kb.json` (the compiled knowledge base) from the web project.

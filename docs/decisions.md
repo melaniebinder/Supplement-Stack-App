@@ -156,6 +156,11 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Why:** Live Text is accurate, on-device and free, needs no camera permission or native module, and works in Expo Go, so the owner can try it without a paid Apple account. Cloud OCR would break "nothing leaves your phone" (D-009). Putting the parser in the shared engine means it is covered by unit tests and the web can reuse it (paste a label). The confirm screen keeps the user in control: amounts are editable, and unmatched lines and blends are shown, never silently dropped (D-020).
 **Trade-off / revisit when:** users must tap *Scan Text* themselves (one extra step), and Live Text needs iPhone XS or newer. Revisit with a VisionKit data scanner if the 20-label spike shows the extra step loses people.
 
+### D-036 · App icon: two pills in front of fruit and vegetables ✅
+**Chose** a flat illustration of a capsule and a tablet on a plate, surrounded by an orange, a strawberry, leaves, blueberries, an avocado, broccoli and a carrot, in the D-029 palette (sage, terracotta, warm paper), **over** a pill-only icon or a lettermark.
+**Why:** It says the product's point in one picture: supplements, with food all around them ("Do you actually need this?", D-018). The pills sit on a light plate in the middle, so they still read at home-screen and Settings sizes, where the food becomes a colorful frame. It's drawn as SVG (`design/icon/app-icon.svg`), so every size is generated from one source. The same pills are used for the splash screen, the Android adaptive icon, and the web prototype's favicon.
+**Trade-off / revisit when:** the food details are lost at the smallest sizes (Spotlight, Settings). That's acceptable because the pills carry the icon there.
+
 ---
 
 _Template for new entries:_
