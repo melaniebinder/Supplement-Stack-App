@@ -38,6 +38,7 @@ Organized by confidence, not dates. Items move left only once the step before th
 - [ ] Automated tests for the product invariants (citation coverage, lifestyle-first ordering)
 
 ## Later: guidance and growth
+- iOS app phases 2–4: your own stack, schedule notifications, photo scan ([mobile spec](mobile.md)). Phase 1 (scaffold + first flow) is done (D-032)
 - Free-text medication search
 - Goal-based Guidance with the lifestyle-first ladder (5 goals)
 - Optional accounts and saved stacks

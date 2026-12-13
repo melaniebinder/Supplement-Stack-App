@@ -1,0 +1,23 @@
+name: iOS app checks
+on:
+  push:
+    paths: ["mobile/**", "src/engine/**", "data/**", "scripts/build-kb.mjs", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["mobile/**", "src/engine/**", "data/**", "scripts/build-kb.mjs", ".github/workflows/mobile.yml"]
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci                      # root tools build the shared knowledge base
+      - run: npm ci
+        working-directory: mobile
+      - run: npm run typecheck
+        working-directory: mobile
+      - run: npm run export:ios          # real iOS bundle, no Xcode needed
+        working-directory: mobile
+        env:
+          CI: "1"

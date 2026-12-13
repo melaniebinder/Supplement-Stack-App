@@ -138,6 +138,11 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Why:** These are among the best-selling products, and they fit the "you probably don't need this" positioning (D-018). Several carry real safety value: potassium with blood-pressure drugs, berberine with transplant and diabetes drugs, and stacked caffeine. Every new claim went through the same evidence process, and the validator blocked release until all 20 new records were backed by verified quotes.
 **Also:** the schedule solver now searches only items linked by a timing rule and has an effort cap, after a 20-product test stack exposed exponential slow-down.
 
+### D-032 · iOS app with React Native + Expo, sharing the web engine ✅
+**Chose** an Expo (React Native, TypeScript) app in `mobile/` that imports the web app's engine and compiled knowledge base directly, **over** native SwiftUI or wrapping the website.
+**Why:** The engine (interactions, schedule solver, swaps) is the product's core and is covered by 52 tests. Sharing it means one source of truth: web and iOS always give the same answer, and evidence changes reach both. SwiftUI would need a second engine kept in sync, and a wrapped website risks App Store rejection and feels less native. Expo also runs on the owner's Mac (Simulator, Expo Go on an iPhone) with no paid Apple account, which fits the portfolio goal.
+**Verified without a Mac:** type-checking plus a real iOS bundle export (Hermes bytecode) in CI. Screenshots come from Expo's web preview, with final checks in the Simulator.
+
 ---
 
 _Template for new entries:_
