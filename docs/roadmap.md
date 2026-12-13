@@ -26,7 +26,7 @@ Organized by confidence, not dates. Items move left only once the step before th
 
 ## Next: ship Stack Check v1
 - [ ] Web app: product-based stack entry (single items, multivitamin templates, DSLD search), medication pick-list, results grouped by action
-- [ ] Photo scan of the Supplement Facts panel with a confirm screen (D-020)
+- [ ] Photo scan of the Supplement Facts panel with a confirm screen (D-020). Done on iOS (D-035); the web can reuse the parser with a paste box
 - [ ] Daily schedule generator, with calendar (.ics) export
 - [ ] Estimated monthly savings on "you probably don't need this"
 - [ ] Public source library page
@@ -38,7 +38,7 @@ Organized by confidence, not dates. Items move left only once the step before th
 - [ ] Automated tests for the product invariants (citation coverage, lifestyle-first ordering)
 
 ## Later: guidance and growth
-- iOS app phase 4: photo scan of the Supplement Facts panel ([mobile spec](mobile.md)). Phases 1–3 are done: scaffold and examples, your own stack, reminders, pharmacist PDF and haptics (D-032 to D-034)
+- iOS app: phases 1–4 are done ([mobile spec](mobile.md)): scaffold and examples, your own stack, reminders, pharmacist PDF and haptics, and label scan with a confirm screen (D-032 to D-035). Next: run the 20-label scan spike on real panels, then decide on distribution
 - Free-text medication search
 - Goal-based Guidance with the lifestyle-first ladder (5 goals)
 - Optional accounts and saved stacks

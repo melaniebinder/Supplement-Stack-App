@@ -133,6 +133,9 @@ export default function Check() {
 
         <StepHeader num="01" title="Your supplements" />
         <AddSupplement onAdd={add} />
+        <View style={{ marginTop: space.l, alignItems: "flex-start" }}>
+          <Button kind="ghost" title="Scan a label" onPress={() => router.push("/scan")} accessibilityHint="Read a Supplement Facts panel with the camera" />
+        </View>
         <T v="label" style={{ marginTop: space.l }}>OR START FROM A TYPICAL PRODUCT</T>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.s }} contentContainerStyle={{ gap: space.s }}>
           {kb.templates.map((t) => (

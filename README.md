@@ -68,7 +68,7 @@ The reasoning behind each choice is in [`docs/decisions.md`](docs/decisions.md).
 | Knowledge base (40 supplements, 39 interactions) | 🟡 Evidence-verified (119/119 claims, interactions, habits and groups backed by 208 stored quotes); needs expert review |
 | Clickable prototype | 🟡 Live on GitHub Pages: stack check, daily schedule, swaps, evidence quotes, calendar export |
 | Demo | [melaniebinder.github.io/Supplement-Stack-App](https://melaniebinder.github.io/Supplement-Stack-App/) |
-| iOS app | 🟡 Scaffold + first flow in [`mobile/`](mobile/) (Expo, sharing the same engine and data). Runs in the iOS Simulator. See [docs/mobile.md](docs/mobile.md) |
+| iOS app | 🟡 Phases 1–4 done in [`mobile/`](mobile/) (Expo, sharing the same engine and data): examples, your own stack, reminders, pharmacist PDF, and label scan with a confirm screen. Runs in the iOS Simulator. See [docs/mobile.md](docs/mobile.md) |
 
 ## 4. Metrics: how we'd know it's working
 

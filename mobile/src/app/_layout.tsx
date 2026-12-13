@@ -30,6 +30,7 @@ export default function RootLayout() {
         <Stack.Screen name="results/[id]" options={{ title: "Results", headerBackTitle: "Back" }} />
         <Stack.Screen name="about" options={{ title: "About", headerBackTitle: "Back" }} />
         <Stack.Screen name="check" options={{ title: "Your stack", headerBackTitle: "Back" }} />
+        <Stack.Screen name="scan" options={{ title: "Scan a label", headerBackTitle: "Back" }} />
       </Stack>
     </StackProvider>
   );

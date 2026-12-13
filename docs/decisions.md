@@ -151,6 +151,11 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Chose** daily local notifications that are opt-in per stack (permission asked only when tapping "Remind me daily"), a pharmacist summary shared as PDF or text through the iOS share sheet, and light haptics, **over** asking for notification permission on launch or building in-app reminders.
 **Why:** Reminders turn the schedule into something people follow, which serves the "safer, simpler stack" north star. Asking only on intent respects users and gets better permission rates. Reminders are local, so nothing leaves the phone (D-009). The PDF replaces the web's print view, and the summary builder lives in the shared engine (`summary.ts`), tested and reusable by the web. The tests caught one real issue: a reminder initially explained the general "empty stomach" advice instead of the rule that mattered ("4 h after thyroid medication").
 
+### D-035 · iOS phase 4: label scan with iOS Live Text, a shared parser and a confirm screen ✅
+**Chose** to read Supplement Facts panels with iOS's built-in Live Text (*Scan Text* in any text box), parse the text with a shared, tested parser in `src/engine/label-parser.ts`, and always show a confirm screen, **over** a native OCR module or a cloud OCR/vision API.
+**Why:** Live Text is accurate, on-device and free, needs no camera permission or native module, and works in Expo Go, so the owner can try it without a paid Apple account. Cloud OCR would break "nothing leaves your phone" (D-009). Putting the parser in the shared engine means it is covered by unit tests and the web can reuse it (paste a label). The confirm screen keeps the user in control: amounts are editable, and unmatched lines and blends are shown, never silently dropped (D-020).
+**Trade-off / revisit when:** users must tap *Scan Text* themselves (one extra step), and Live Text needs iPhone XS or newer. Revisit with a VisionKit data scanner if the 20-label spike shows the extra step loses people.
+
 ---
 
 _Template for new entries:_

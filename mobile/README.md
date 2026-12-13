@@ -31,9 +31,12 @@ npm run ios        # builds the knowledge base, starts Expo, and opens the iOS S
 | Home | The pitch, the 5 example stacks, and "Check your own stack" (or "Continue your stack") |
 | Your stack | Search supplements, amounts and units, typical-product templates, "Why?" goals, monthly cost, medications with the "no medications" gate, "about you" screening. Saved only on this phone |
 | Results | The full check for an example or your own stack: pharmacist flags, daily schedule, upper limits, "you probably don't need this" (with savings), and the verified quote behind every flag. **Share with my pharmacist** (PDF or text) and, for your own stack, **Remind me daily** |
+| Scan a label | From Your stack: read a Supplement Facts panel with iOS *Scan Text* (Live Text), or paste it. A confirm screen shows what was found, with editable amounts, servings per day, and the lines it couldn't check. Nothing is added until you confirm |
 | About | What the app does, the live evidence numbers, and why it was built |
 
-Coming next (phase 4): photo scan of the Supplement Facts panel.
+![Scan a label: Live Text instructions, then the confirm screen with editable amounts (Expo web preview at iPhone size)](../design/ios-scan.png)
+
+**Testing the scan:** on an iPhone (Expo Go is fine), tap the box, then *Scan Text* above the keyboard (or long-press → *Scan Text*). In the Simulator there's no real camera, so paste a label's text or tap *Try a sample label*. Live Text needs iPhone XS or newer.
 
 ## How sharing works
 
