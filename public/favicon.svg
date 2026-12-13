@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="capL"><rect x="-260" y="-95" width="260" height="190"/></clipPath>
+    <clipPath id="capR"><rect x="0" y="-95" width="260" height="190"/></clipPath>
+  </defs>
+<rect width="1024" height="1024" rx="230" fill="#efe7da"/><g transform="translate(512 512) scale(1.05) translate(-512 -520)">
+  
+  <g transform="translate(512 520) scale(1.08) translate(-512 -520)">
+
+  <!-- capsule -->
+  <g transform="translate(470 470) rotate(-35)">
+    <rect x="-250" y="-70" width="520" height="190" rx="95" fill="#2a2622" opacity="0.18" filter="url(#sh)"/>
+    <g clip-path="url(#capL)"><rect x="-260" y="-95" width="520" height="190" rx="95" fill="#4b6a55"/></g>
+    <g clip-path="url(#capR)"><rect x="-260" y="-95" width="520" height="190" rx="95" fill="#f7f2e8"/></g>
+    <rect x="-260" y="-95" width="520" height="190" rx="95" fill="none" stroke="#2a2622" stroke-opacity="0.12" stroke-width="4"/>
+    <line x1="0" y1="-95" x2="0" y2="95" stroke="#2a2622" stroke-opacity="0.15" stroke-width="5"/>
+    <path d="M-200 -55 L-60 -55" stroke="#ffffff" stroke-opacity="0.35" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- round tablet -->
+  <g transform="translate(640 650)">
+    <circle cx="10" cy="28" r="150" fill="#2a2622" opacity="0.2" filter="url(#sh)"/>
+    <circle r="150" fill="#c4674a"/>
+    <circle r="122" fill="#d0785a"/>
+    <line x1="-95" y1="-30" x2="95" y2="30" stroke="#a3402c" stroke-width="12" stroke-linecap="round" transform="rotate(-50)"/>
+    <path d="M-95 -60 A110 110 0 0 1 -20 -112" stroke="#ffffff" stroke-opacity="0.35" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+  </g>
+
+</g></svg>

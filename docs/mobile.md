@@ -48,6 +48,6 @@ Phase 2 moved the form's pure logic into `src/engine/presentation.ts`, which bot
 
 ## Open questions
 
-1. App name and icon: keep "Supplement Stack"? The current icon is Expo's placeholder.
+1. App name: keep "Supplement Stack"? ~~Icon~~ **Decided** (D-036): two pills on a plate, surrounded by fruit and vegetables. Source: [`design/icon/app-icon.svg`](../design/icon/app-icon.svg).
 2. ~~Should the iOS app store your stack between sessions?~~ **Yes, on the device only** (D-033). A "Clear my stack" action removes it.
 3. ~~Notifications for the schedule?~~ **Yes, opt-in only** (D-034): permission is requested when you tap "Remind me daily", never on launch, and only for your own stack.

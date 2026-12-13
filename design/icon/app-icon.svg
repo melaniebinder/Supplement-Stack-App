@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="capL"><rect x="-260" y="-95" width="260" height="190"/></clipPath>
+    <clipPath id="capR"><rect x="0" y="-95" width="260" height="190"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#efe7da"/>
+
+  <!-- orange slice, top-left -->
+  <g transform="translate(150 165)">
+    <circle r="175" fill="#e39a4f"/>
+    <circle r="150" fill="#f4c27f"/>
+    <g stroke="#fbe6c3" stroke-width="10" stroke-linecap="round">
+      <line x1="0" y1="-130" x2="0" y2="130"/><line x1="-130" y1="0" x2="130" y2="0"/>
+      <line x1="-92" y1="-92" x2="92" y2="92"/><line x1="-92" y1="92" x2="92" y2="-92"/>
+    </g>
+    <circle r="22" fill="#fbe6c3"/>
+  </g>
+
+  <!-- leaves, top-right -->
+  <g transform="translate(880 120) rotate(35)">
+    <path d="M0 -40 C120 -40 190 60 190 160 C90 160 0 80 0 -40Z" fill="#7d9a68"/>
+    <path d="M0 -40 C60 40 120 100 190 160" stroke="#c9d6b4" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M0 -40 C-120 -40 -190 60 -190 160 C-90 160 0 80 0 -40Z" fill="#5f7f52"/>
+    <path d="M0 -40 C-60 40 -120 100 -190 160" stroke="#b7c8a0" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- blueberries, left middle -->
+  <g fill="#56628f">
+    <circle cx="70" cy="560" r="48"/><circle cx="150" cy="500" r="42"/><circle cx="130" cy="600" r="40"/>
+  </g>
+  <g fill="#3e4872"><circle cx="70" cy="545" r="9"/><circle cx="150" cy="487" r="8"/><circle cx="130" cy="588" r="8"/></g>
+
+  <!-- avocado half, right middle -->
+  <g transform="translate(960 560) rotate(-20)">
+    <path d="M0 -170 C70 -170 105 -60 120 10 C140 110 80 175 0 175 C-80 175 -140 110 -120 10 C-105 -60 -70 -170 0 -170Z" fill="#5e7a45"/>
+    <path d="M0 -145 C55 -145 85 -55 98 10 C114 95 65 150 0 150 C-65 150 -114 95 -98 10 C-85 -55 -55 -145 0 -145Z" fill="#d8dd9a"/>
+    <circle cy="55" r="58" fill="#9a6440"/>
+  </g>
+
+  <!-- broccoli, bottom-left -->
+  <g transform="translate(170 880)">
+    <path d="M-40 160 L-25 20 L25 20 L40 160Z" fill="#9db382"/>
+    <g fill="#5f8450">
+      <circle cx="-85" cy="-10" r="70"/><circle cx="0" cy="-60" r="80"/><circle cx="85" cy="-10" r="70"/>
+      <circle cx="-40" cy="20" r="60"/><circle cx="45" cy="20" r="60"/>
+    </g>
+    <g fill="#4d7042"><circle cx="-60" cy="-40" r="14"/><circle cx="20" cy="-90" r="14"/><circle cx="90" cy="-20" r="12"/><circle cx="-10" cy="0" r="12"/></g>
+  </g>
+
+  <!-- carrot, bottom-right -->
+  <g transform="translate(700 955) rotate(-97) scale(0.9)">
+    <path d="M-60 -150 C-60 -175 60 -175 60 -150 L10 200 C5 215 -5 215 -10 200Z" fill="#e0843f"/>
+    <g stroke="#c96d2c" stroke-width="8" stroke-linecap="round">
+      <line x1="-42" y1="-80" x2="-10" y2="-80"/><line x1="15" y1="-20" x2="40" y2="-20"/><line x1="-30" y1="40" x2="-8" y2="40"/>
+    </g>
+    <g fill="#6f9a5a">
+      <path d="M-10 -160 C-60 -230 -50 -280 -30 -300 C-20 -250 0 -210 0 -160Z"/>
+      <path d="M0 -160 C10 -240 40 -280 60 -290 C60 -240 35 -200 15 -160Z"/>
+      <path d="M-5 -160 C-15 -230 0 -280 10 -310 C25 -260 20 -210 10 -160Z"/>
+    </g>
+  </g>
+
+  <!-- strawberry, top middle -->
+  <g transform="translate(545 95) rotate(-12) scale(0.85)">
+    <path d="M0 -70 C70 -70 85 -10 60 40 C40 80 15 100 0 105 C-15 100 -40 80 -60 40 C-85 -10 -70 -70 0 -70Z" fill="#c9553f"/>
+    <g fill="#f2c89a"><circle cx="-25" cy="-20" r="5"/><circle cx="20" cy="-25" r="5"/><circle cx="0" cy="15" r="5"/><circle cx="-30" cy="30" r="5"/><circle cx="30" cy="25" r="5"/><circle cx="0" cy="60" r="5"/></g>
+    <path d="M-45 -70 L-15 -85 L0 -110 L15 -85 L45 -70 L15 -62 L0 -72 L-15 -62Z" fill="#6f9a5a"/>
+  </g>
+
+  <!-- soft plate behind the pills -->
+  <circle cx="512" cy="520" r="345" fill="#fbf8f2"/>
+  <g transform="translate(512 520) scale(1.08) translate(-512 -520)">
+
+  <!-- capsule -->
+  <g transform="translate(470 470) rotate(-35)">
+    <rect x="-250" y="-70" width="520" height="190" rx="95" fill="#2a2622" opacity="0.18" filter="url(#sh)"/>
+    <g clip-path="url(#capL)"><rect x="-260" y="-95" width="520" height="190" rx="95" fill="#4b6a55"/></g>
+    <g clip-path="url(#capR)"><rect x="-260" y="-95" width="520" height="190" rx="95" fill="#f7f2e8"/></g>
+    <rect x="-260" y="-95" width="520" height="190" rx="95" fill="none" stroke="#2a2622" stroke-opacity="0.12" stroke-width="4"/>
+    <line x1="0" y1="-95" x2="0" y2="95" stroke="#2a2622" stroke-opacity="0.15" stroke-width="5"/>
+    <path d="M-200 -55 L-60 -55" stroke="#ffffff" stroke-opacity="0.35" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- round tablet -->
+  <g transform="translate(640 650)">
+    <circle cx="10" cy="28" r="150" fill="#2a2622" opacity="0.2" filter="url(#sh)"/>
+    <circle r="150" fill="#c4674a"/>
+    <circle r="122" fill="#d0785a"/>
+    <line x1="-95" y1="-30" x2="95" y2="30" stroke="#a3402c" stroke-width="12" stroke-linecap="round" transform="rotate(-50)"/>
+    <path d="M-95 -60 A110 110 0 0 1 -20 -112" stroke="#ffffff" stroke-opacity="0.35" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
