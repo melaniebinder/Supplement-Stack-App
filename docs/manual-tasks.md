@@ -42,6 +42,7 @@ Things that need a person: a browser, a credential, a professional, a decision, 
 - [ ] **Take Simulator screenshots for the README** (Cmd+S in the Simulator) and add them to `design/ios/`.
 - [ ] **Optional: try it on your iPhone** with Expo Go (scan the QR code from `npm start`, same Wi-Fi).
 - [ ] **Test the native features on a device or Simulator** (see `mobile/README.md`): turn on *Remind me daily* and confirm a notification arrives; change your stack and check the card says *Your schedule changed*; share the pharmacist PDF to *Files* and open it.
+- [ ] **Test label scan on your iPhone** (about 10 min, needs a real phone: Live Text doesn't work in the Simulator camera). In Expo Go: Your stack → *Scan a label* → tap the box → *Scan Text* → point at a real Supplement Facts panel → *Insert* → *Read label*. Check the amounts on the confirm screen against the label. Note any line it misread; this is the start of the 20-label spike (D-020).
 - [ ] **Decide the app icon** (currently Expo's placeholder). Saving the stack (D-033) and reminders (D-034) are decided.
 
 ## 🟢 Housekeeping

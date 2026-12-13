@@ -1,6 +1,6 @@
 # Mobile (iOS) spec
 
-> Status: phases 1–3 done (Dec 2026) · Related: [PRD](prd.md), [decisions](decisions.md) D-032 · Code: [`mobile/`](../mobile/)
+> Status: phases 1–4 done (Dec 2026) · Related: [PRD](prd.md), [decisions](decisions.md) D-032 · Code: [`mobile/`](../mobile/)
 
 ## Goal
 
@@ -20,7 +20,7 @@ Bring the Stack Check to iPhone as a portfolio piece, reusing the web app's test
 | **1. Scaffold + first flow** | Home with example stacks, full Results (flags, schedule, limits, swaps, evidence quotes), About | ✅ Done |
 | **2. Your own stack** | Supplement search (shared with the web), amounts and units (IU conversion), templates, "Why?" goals, monthly cost, medication pick-list with the "no medications" gate, "about you" screening, results for your own stack, saved on the phone | ✅ Done |
 | **3. Native touches** | Daily reminders as local notifications (permission asked only on tap; flags when the schedule changes), pharmacist summary as a PDF or text through the share sheet, haptics | ✅ Done |
-| 4. Photo scan | Camera scan of the Supplement Facts panel with a confirm screen (D-020) | Later |
+| **4. Label scan** | Read the Supplement Facts panel with iOS Live Text, a shared label parser, and a confirm screen before anything is added (D-020, D-035) | ✅ Done |
 | 5. Distribution | TestFlight (needs a paid Apple Developer account), App Store review for health apps | Not planned yet: portfolio goal |
 
 ## Shared helpers
@@ -32,6 +32,13 @@ Phase 2 moved the form's pure logic into `src/engine/presentation.ts`, which bot
 - **Reminders** (`mobile/src/native/reminders.ts`): one daily local notification per schedule slot, titled with what to take and explaining the most important timing rule ("at least 4 h after Thyroid hormone"). The app remembers which reminders it set, shows "Your schedule changed" when the stack changes, and replaces them on update. Local only, nothing sent to a server.
 - **Pharmacist summary** (`src/engine/summary.ts`, shared and tested): supplements, medications, what to discuss (with evidence grade and sources), the proposed schedule, upper limits, and suggested swaps last. Shared as a one-page PDF (Mail, Messages, AirDrop, Files, Print) or as plain text.
 - **Haptics:** a light tap when adding a supplement or medication; a warning on results with pharmacist flags, success otherwise.
+
+## Phase 4 details
+
+- **How text gets in:** the Scan screen has a text box. On iPhone, *Scan Text* (Live Text, built into iOS) reads the panel with the camera and inserts the text. The text never leaves the phone, and there is no OCR library or camera permission in the app. In the Simulator you can paste a label instead.
+- **Parser** (`src/engine/label-parser.ts`, shared and tested): finds the serving size, matches each line to the knowledge base (name, synonyms, compound names such as "Folate / Folic acid"), and converts to our units: IU for vitamins A, D and E (by form, e.g. retinol vs beta-carotene, natural vs synthetic E), mcg DFE for folate, g to mg. It prefers mcg over IU when a label prints both, splits "Vitamin A (50% as beta-carotene)" into two rows, and never trusts a match found only inside "(as …)".
+- **Confirm screen:** every found ingredient shows the line it came from, an editable amount and an on/off switch; unmatched lines and proprietary blends are listed as "Not checked" so nothing is silently dropped. Servings per day multiply the amounts. Nothing is added until you tap **Add to my stack**.
+- **Known limits:** label layouts vary; the confirm screen is the safety net. The 20-label accuracy spike (D-020) is still the launch gate.
 
 ## What "verified" means for mobile
 
