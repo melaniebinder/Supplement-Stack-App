@@ -143,6 +143,10 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Why:** The engine (interactions, schedule solver, swaps) is the product's core and is covered by 52 tests. Sharing it means one source of truth: web and iOS always give the same answer, and evidence changes reach both. SwiftUI would need a second engine kept in sync, and a wrapped website risks App Store rejection and feels less native. Expo also runs on the owner's Mac (Simulator, Expo Go on an iPhone) with no paid Apple account, which fits the portfolio goal.
 **Verified without a Mac:** type-checking plus a real iOS bundle export (Hermes bytecode) in CI. Screenshots come from Expo's web preview, with final checks in the Simulator.
 
+### D-033 · iOS phase 2: your stack, saved on the phone, with shared form logic ✅
+**Chose** to save the user's stack on the device (AsyncStorage) with a "Clear my stack" action, **over** forgetting it on close, and to move the form's pure logic (search, unit conversion, the check gate) into `src/engine/presentation.ts` for both apps.
+**Why:** Re-entering a stack every time is the biggest drop-off risk, and on-device storage keeps the "nothing leaves your phone" promise (D-009), matching the web's browser storage. Shared form logic means a search or unit fix lands in both apps at once, and it's covered by tests rather than duplicated in two UIs.
+
 ---
 
 _Template for new entries:_

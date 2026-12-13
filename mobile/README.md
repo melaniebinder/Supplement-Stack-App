@@ -28,18 +28,19 @@ npm run ios        # builds the knowledge base, starts Expo, and opens the iOS S
 
 | Screen | What it does |
 |---|---|
-| Home | The pitch and the 5 example stacks |
-| Results | The full check for an example: pharmacist flags, daily schedule, upper limits, "you probably don't need this", and the verified quote behind every flag |
+| Home | The pitch, the 5 example stacks, and "Check your own stack" (or "Continue your stack") |
+| Your stack | Search supplements, amounts and units, typical-product templates, "Why?" goals, monthly cost, medications with the "no medications" gate, "about you" screening. Saved only on this phone |
+| Results | The full check for an example or your own stack: pharmacist flags, daily schedule, upper limits, "you probably don't need this" (with savings), and the verified quote behind every flag |
 | About | What the app does, the live evidence numbers, and why it was built |
 
-Coming next: entering your own stack (search, templates, medications), as on the web.
+Coming next (phase 3): schedule reminders as notifications, and sharing a summary with your pharmacist.
 
 ## How sharing works
 
-- `src/kb.ts` imports `../src/engine` (the TypeScript engine) and `../src/generated/kb.json` (the compiled knowledge base) from the web project.
+- `src/kb.ts` imports `../src/engine` (the TypeScript engine and the shared form helpers in `presentation.ts`) and `../src/generated/kb.json` (the compiled knowledge base) from the web project.
 - `metro.config.js` lets Metro, Expo's bundler, read those two folders.
 - `npm run kb` (run automatically by `npm start`, `npm run ios` and `npm run typecheck`) rebuilds `kb.json` from `data/`.
-- The engine's 52 tests (`npm test` at the repo root) cover both apps.
+- The engine's tests (`npm test` at the repo root, 58 now) cover both apps, including the shared search, unit and gate logic.
 
 ## Checks
 

@@ -4,10 +4,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Card, Disclaimer, T } from "../ui/components";
 import { kb } from "../kb";
 import { space, useTheme } from "../ui/theme";
+import { useStack } from "../stack";
 
 export default function Home() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
+  const { state } = useStack();
   return (
     <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={{ padding: space.xl, paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.xxl }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -39,9 +41,15 @@ export default function Home() {
         );
       })}
 
-      <Card>
-        <T v="h3">Check your own stack</T>
-        <T v="muted">Coming next: add your supplements, multivitamin and medications, just like on the web.</T>
+      <T v="label" style={{ marginTop: space.xxl }}>YOUR STACK</T>
+      <Card onPress={() => router.push("/check")} accessibilityLabel="Check your own stack">
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+          <View style={{ flexShrink: 1 }}>
+            <T v="h3">{state.products.length ? `Continue your stack (${state.products.length})` : "Check your own stack"}</T>
+            <T v="muted">Add your supplements and medications. Saved only on this phone.</T>
+          </View>
+          <T v="h3" style={{ color: c.accent }}>›</T>
+        </View>
       </Card>
 
       <Disclaimer />

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Linking, Pressable, Text as RNText, View, type TextProps } from "react-native";
-import { kb, type Grade } from "../kb";
+import { Linking, Modal, Pressable, ScrollView, Switch, Text as RNText, TextInput, View, type TextInputProps, type TextProps } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { CLAIM_GRADE, INTERACTION_GRADE, kb } from "../kb";
 import { fonts, radius, space, useTheme } from "./theme";
 
 // ---------- text ----------
@@ -65,8 +66,7 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 }
 
 // ---------- evidence ----------
-export const CLAIM_GRADE: Record<Grade, string> = { A: "Strong evidence", B: "Moderate evidence", C: "Limited evidence", D: "Very limited evidence" };
-export const INTERACTION_GRADE: Record<Grade, string> = { A: "Probable", B: "Probable", C: "Possible", D: "Theoretical" };
+export { CLAIM_GRADE, INTERACTION_GRADE };
 
 /** The verified quotes behind a record, collapsed by default. Same data as the web app's evidence panel. */
 export function Evidence({ record, label }: { record: string; label?: string }) {
@@ -105,4 +105,86 @@ export function Evidence({ record, label }: { record: string; label?: string }) 
 
 export function Disclaimer() {
   return <T v="muted" style={{ marginTop: space.xxl }}>Prototype with draft data. Not medical advice. Don't start, stop, or change a medication or supplement without talking to a clinician.</T>;
+}
+
+// ---------- form controls ----------
+export function Button({ title, onPress, disabled, kind = "primary", accessibilityHint }: { title: string; onPress: () => void; disabled?: boolean; kind?: "primary" | "ghost"; accessibilityHint?: string }) {
+  const { c } = useTheme();
+  const primary = kind === "primary";
+  return (
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }} accessibilityHint={accessibilityHint}
+      style={({ pressed }) => ({
+        backgroundColor: primary ? c.accent : "transparent", borderColor: primary ? c.accent : c.line, borderWidth: 1,
+        borderRadius: 999, paddingVertical: 14, paddingHorizontal: 22, alignItems: "center", opacity: disabled ? 0.4 : pressed ? 0.75 : 1,
+      })}>
+      <T v="h3" style={{ color: primary ? c.accentInk : c.ink }}>{title}</T>
+    </Pressable>
+  );
+}
+
+export function Chip({ label, onPress, onRemove, selected }: { label: string; onPress?: () => void; onRemove?: () => void; selected?: boolean }) {
+  const { c } = useTheme();
+  return (
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? "button" : "text"}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 999, borderWidth: 1, maxWidth: "100%",
+        borderColor: selected ? "transparent" : c.line, backgroundColor: selected ? c.sunken : "transparent",
+        paddingVertical: 7, paddingHorizontal: 12, opacity: pressed ? 0.7 : 1 })}>
+      <T v="muted" style={{ color: c.ink, flexShrink: 1 }}>{label}</T>
+      {onRemove && (
+        <Pressable onPress={onRemove} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Remove ${label}`}>
+          <T v="muted">✕</T>
+        </Pressable>
+      )}
+    </Pressable>
+  );
+}
+
+export function Field(props: TextInputProps & { width?: number }) {
+  const { c } = useTheme();
+  const { width, style, ...rest } = props;
+  return (
+    <TextInput placeholderTextColor={c.muted} {...rest}
+      style={[{ fontFamily: fonts.sans, fontSize: 16, color: c.ink, backgroundColor: c.surface, borderColor: c.line, borderWidth: 1,
+        borderRadius: 10, paddingVertical: 11, paddingHorizontal: 12, width }, style]} />
+  );
+}
+
+export function ToggleRow({ label, value, onChange, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+  const { c } = useTheme();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: space.s, opacity: disabled ? 0.45 : 1 }}>
+      <T v="body" style={{ flex: 1 }}>{label}</T>
+      <Switch value={value} onValueChange={onChange} disabled={disabled} accessibilityLabel={label}
+        trackColor={{ true: c.accent, false: c.line }} thumbColor={c.surface} ios_backgroundColor={c.line} />
+    </View>
+  );
+}
+
+/** A simple bottom sheet with a list of options (used for "Why?" and medications). */
+export function PickerSheet<T extends string>({ visible, title, options, selected, onSelect, onClose }: {
+  visible: boolean; title: string; options: { value: T; label: string }[]; selected?: T; onSelect: (v: T) => void; onClose: () => void;
+}) {
+  const { c } = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.35)" }} onPress={onClose} accessibilityLabel="Close" />
+      <View style={{ backgroundColor: c.bg, borderTopLeftRadius: 18, borderTopRightRadius: 18, maxHeight: "75%", paddingBottom: insets.bottom + space.m }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: space.l, borderBottomWidth: 1, borderBottomColor: c.line }}>
+          <T v="h3">{title}</T>
+          <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button"><T v="muted" style={{ color: c.accent }}>Done</T></Pressable>
+        </View>
+        <ScrollView>
+          {options.map((o) => (
+            <Pressable key={o.value || "none"} onPress={() => { onSelect(o.value); onClose(); }} accessibilityRole="button" accessibilityState={{ selected: selected === o.value }}
+              style={({ pressed }) => ({ paddingVertical: 14, paddingHorizontal: space.l, borderBottomWidth: 1, borderBottomColor: c.line,
+                flexDirection: "row", justifyContent: "space-between", backgroundColor: pressed ? c.sunken : "transparent" })}>
+              <T v="body" style={{ flex: 1 }}>{o.label}</T>
+              {selected === o.value && <T v="body" style={{ color: c.accent }}>✓</T>}
+            </Pressable>
+          ))}
+        </ScrollView>
+      </View>
+    </Modal>
+  );
 }
