@@ -1,12 +1,12 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, View } from "react-native";
-import { check, kb, type Flag, type SwapOut } from "../../kb";
+import { check, kb, n, toStackInput, type Flag, type SwapOut } from "../../kb";
+import { useStack } from "../../stack";
 import { CLAIM_GRADE, Card, Disclaimer, Evidence, INTERACTION_GRADE, Pill, Section, Stat, T } from "../../ui/components";
 import { space, useTheme } from "../../ui/theme";
 
 const SEV = { major: "MAJOR", moderate: "MODERATE", minor: "MINOR", info: "NOTE" } as const;
-const n = (x: number) => (Math.round(x * 10) / 10).toLocaleString("en-US");
 
 function FlagCard({ f }: { f: Flag }) {
   const tone = f.severity === "major" ? "risk" : f.severity === "moderate" ? "caution" : "neutral";
@@ -69,8 +69,15 @@ function SwapCard({ s }: { s: SwapOut }) {
 export default function Results() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { c } = useTheme();
-  const example = kb.examples.find((e) => e.id === id);
-  const r = useMemo(() => (example ? check(kb, { products: example.products, drug_classes: example.drug_classes, profile: example.profile }) : null), [example]);
+  const { state } = useStack();
+  const mine = id === "mine";
+  const example = mine
+    ? { persona: "Your stack", products: state.products, drug_classes: state.drugs, profile: state.profile }
+    : kb.examples.find((e) => e.id === id);
+  const r = useMemo(
+    () => (example ? check(kb, mine ? toStackInput(state) : { products: example.products, drug_classes: example.drug_classes, profile: example.profile }) : null),
+    [example, mine, state],
+  );
   if (!example || !r) return <T v="body" style={{ padding: space.xl }}>Example not found.</T>;
 
   const [name] = example.persona.split(",");
@@ -79,18 +86,19 @@ export default function Results() {
   let num = 0;
   return (
     <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={{ padding: space.xl, paddingBottom: space.xxl * 2 }}>
-      <Stack.Screen options={{ title: `${name}'s results` }} />
+      <Stack.Screen options={{ title: mine ? "Your results" : `${name}'s results` }} />
       <T v="eyebrow">{example.persona.replace(/"/g, "")}</T>
       <T v="muted" style={{ marginTop: space.xs }}>
         {example.products.map((p) => p.name).join(" · ")}
         {example.drug_classes.length ? `\nMedications: ${example.drug_classes.map((d) => kb.drug_classes.find((x) => x.id === d)?.name ?? d).join(", ")}` : ""}
       </T>
 
+      {r.notices.map((t) => <Card key={t}><T v="body">{t}</T></Card>)}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.s, marginTop: space.l }}>
         <Stat label="Discuss with a pharmacist" value={r.pharmacist.length} tone={r.pharmacist.length ? "risk" : "neutral"} />
         <Stat label="Above the upper limit" value={r.ul.length} tone={r.ul.length ? "caution" : "neutral"} />
         <Stat label="You may not need" value={swaps.length} tone={swaps.length ? "positive" : "neutral"} />
-        <Stat label="Interactions found" value={r.pharmacist.length + r.timing.length + r.other.length} />
+        <Stat label={r.savings != null ? "Est. monthly savings" : "Interactions found"} value={r.savings != null ? `$${n(r.savings)}` : r.pharmacist.length + r.timing.length + r.other.length} />
       </View>
 
       {r.pharmacist.length > 0 && (

@@ -1,6 +1,6 @@
 # Mobile (iOS) spec
 
-> Status: scaffold plus first flow (Dec 2026) · Related: [PRD](prd.md), [decisions](decisions.md) D-032 · Code: [`mobile/`](../mobile/)
+> Status: phases 1–2 done (Dec 2026) · Related: [PRD](prd.md), [decisions](decisions.md) D-032 · Code: [`mobile/`](../mobile/)
 
 ## Goal
 
@@ -18,10 +18,14 @@ Bring the Stack Check to iPhone as a portfolio piece, reusing the web app's test
 | Phase | Includes | Status |
 |---|---|---|
 | **1. Scaffold + first flow** | Home with example stacks, full Results (flags, schedule, limits, swaps, evidence quotes), About | ✅ Done |
-| 2. Your own stack | Supplement search, amounts and units, templates, medication pick-list with the "no medications" gate, "about you" screening | Next |
+| **2. Your own stack** | Supplement search (shared with the web), amounts and units (IU conversion), templates, "Why?" goals, monthly cost, medication pick-list with the "no medications" gate, "about you" screening, results for your own stack, saved on the phone | ✅ Done |
 | 3. Native touches | Daily schedule as local notifications (replaces .ics export), share/print a summary for the pharmacist, haptics | Later |
 | 4. Photo scan | Camera scan of the Supplement Facts panel with a confirm screen (D-020) | Later |
 | 5. Distribution | TestFlight (needs a paid Apple Developer account), App Store review for health apps | Not planned yet: portfolio goal |
+
+## Shared helpers
+
+Phase 2 moved the form's pure logic into `src/engine/presentation.ts`, which both apps import: supplement search, unit conversion (e.g. IU to mcg), the "can we run the check yet?" gate, goal labels and evidence wording. The web form was switched to it too, and `presentation.test.ts` covers it, so both apps behave identically.
 
 ## What "verified" means for mobile
 
@@ -32,5 +36,5 @@ Bring the Stack Check to iPhone as a portfolio piece, reusing the web app's test
 ## Open questions
 
 1. App name and icon: keep "Supplement Stack"? The current icon is Expo's placeholder.
-2. Should the iOS app store your stack between sessions (on-device storage), like the web app does?
+2. ~~Should the iOS app store your stack between sessions?~~ **Yes, on the device only** (D-033). A "Clear my stack" action removes it.
 3. Notifications for the schedule: worth the permission prompt in a prototype?

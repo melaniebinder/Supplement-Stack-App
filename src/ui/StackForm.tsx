@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { GoalId, Product, Profile } from "../engine/types";
 import { ingById, kb } from "../kb";
 import { GOALS, n, unitsFor } from "./format";
+import { canCheck as canRunCheck, makeProduct, searchIngredients } from "../engine/presentation";
 
 export interface FormState {
   products: (Product & { key: string })[];
@@ -20,20 +21,14 @@ function AddSupplement({ onAdd }: { onAdd: (p: Product) => void }) {
   const [amount, setAmount] = useState("");
   const [unitIdx, setUnitIdx] = useState(0);
   const matches = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (t.length < 2 || picked) return [];
-    return kb.ingredients.filter((i) => [i.name, ...i.synonyms].some((s) => s.toLowerCase().includes(t))).slice(0, 8);
+    return picked ? [] : searchIngredients(kb, q);
   }, [q, picked]);
   const ing = picked ? ingById.get(picked)! : null;
   const units = ing ? unitsFor(ing) : [];
 
   const add = () => {
     if (!ing) return;
-    const u = units[unitIdx];
-    const amt = amount ? parseFloat(amount) * u.factor : undefined;
-    const form = ing.id === "vitamin-a" && /beta/i.test(q) ? "beta-carotene" : ing.id === "vitamin-a" ? "preformed" : undefined;
-    const label = amount ? `${ing.name} ${amount} ${u.unit}` : ing.name;
-    onAdd({ name: label, ingredients: [{ ingredient: ing.id, amount: amt, unit: units[0].unit, form }] });
+    onAdd(makeProduct(ing, { amount, unitIndex: unitIdx, query: q }));
     setQ(""); setPicked(null); setAmount(""); setUnitIdx(0);
   };
 
@@ -116,8 +111,8 @@ function ProductRow({ p, onChange, onRemove }: { p: FormState["products"][number
 // ---------------------------------------------------------------- form
 export function StackForm({ state, setState, onCheck }: { state: FormState; setState: (s: FormState) => void; onCheck: () => void }) {
   const add = (p: Product) => setState({ ...state, products: [...state.products, { ...p, key: newKey() }] });
-  const medsDone = state.noMeds || state.drugs.length > 0 || state.otherMed;
-  const canCheck = state.products.length > 0 && medsDone;
+  const gate = canRunCheck(state);
+  const canCheck = gate.ok;
   const scr = state.profile.screening ?? {};
   const setScr = (k: keyof NonNullable<Profile["screening"]>, v: boolean) => setState({ ...state, profile: { ...state.profile, screening: { ...scr, [k]: v } } });
 
@@ -181,7 +176,7 @@ export function StackForm({ state, setState, onCheck }: { state: FormState; setS
 
       <div className="cta">
         <button className="primary big" disabled={!canCheck} onClick={onCheck}>Check my stack</button>
-        {!canCheck && <p className="muted small">{state.products.length === 0 ? "Add at least one supplement." : "Add your medications, or tick “I don't take any medications”."}</p>}
+        {!canCheck && <p className="muted small">{gate.reason}</p>}
       </div>
     </div>
   );
