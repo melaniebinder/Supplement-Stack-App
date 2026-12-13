@@ -1,9 +1,13 @@
 import { Stack, useLocalSearchParams } from "expo-router";
-import { useMemo } from "react";
-import { ScrollView, View } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Alert, ScrollView, View } from "react-native";
 import { check, kb, n, toStackInput, type Flag, type SwapOut } from "../../kb";
 import { useStack } from "../../stack";
-import { CLAIM_GRADE, Card, Disclaimer, Evidence, INTERACTION_GRADE, Pill, Section, Stat, T } from "../../ui/components";
+import { buildSummary } from "../../../../src/engine/summary";
+import { reminderStatus, remindersSupported, turnOffReminders, turnOnReminders } from "../../native/reminders";
+import { shareSummaryPdf, shareSummaryText } from "../../native/share";
+import { success, warn } from "../../native/haptics";
+import { Button, CLAIM_GRADE, Card, Disclaimer, Evidence, INTERACTION_GRADE, Pill, Section, Stat, T } from "../../ui/components";
 import { space, useTheme } from "../../ui/theme";
 
 const SEV = { major: "MAJOR", moderate: "MODERATE", minor: "MINOR", info: "NOTE" } as const;
@@ -71,13 +75,46 @@ export default function Results() {
   const { c } = useTheme();
   const { state } = useStack();
   const mine = id === "mine";
-  const example = mine
-    ? { persona: "Your stack", products: state.products, drug_classes: state.drugs, profile: state.profile }
-    : kb.examples.find((e) => e.id === id);
+  // Memoized so the engine (and the reminder lookup) only re-run when the stack actually changes.
+  const example = useMemo(
+    () => (mine ? { persona: "Your stack", products: state.products, drug_classes: state.drugs, profile: state.profile } : kb.examples.find((e) => e.id === id)),
+    [mine, id, state],
+  );
   const r = useMemo(
     () => (example ? check(kb, mine ? toStackInput(state) : { products: example.products, drug_classes: example.drug_classes, profile: example.profile }) : null),
     [example, mine, state],
   );
+  const input = example ? (mine ? toStackInput(state) : { products: example.products, drug_classes: example.drug_classes, profile: example.profile }) : null;
+
+  // Haptic on arrival: a warning if there is something to discuss with a pharmacist.
+  const buzzed = useRef(false);
+  useEffect(() => {
+    if (!r || buzzed.current) return;
+    buzzed.current = true;
+    if (r.pharmacist.length) warn(); else success();
+  }, [r]);
+
+  // Reminders are offered for your own stack only.
+  const [reminders, setReminders] = useState<"off" | "on" | "outdated">("off");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { if (mine && r && remindersSupported) reminderStatus(r.schedule).then(setReminders); }, [mine, r]);
+  const toggleReminders = async () => {
+    if (!r) return;
+    setBusy(true);
+    try {
+      if (reminders === "on") { await turnOffReminders(); setReminders("off"); return; }
+      const res = await turnOnReminders(r.schedule);
+      if (res.ok) { setReminders("on"); success(); }
+      else Alert.alert("Reminders not set", res.reason);
+    } finally { setBusy(false); }
+  };
+  const share = async (kind: "pdf" | "text") => {
+    if (!r || !input) return;
+    const s = buildSummary(kb, input, r);
+    try { await (kind === "pdf" ? shareSummaryPdf(s) : shareSummaryText(s)); }
+    catch { Alert.alert("Couldn't share", "Please try again."); }
+  };
+
   if (!example || !r) return <T v="body" style={{ padding: space.xl }}>Example not found.</T>;
 
   const [name] = example.persona.split(",");
@@ -99,6 +136,11 @@ export default function Results() {
         <Stat label="Above the upper limit" value={r.ul.length} tone={r.ul.length ? "caution" : "neutral"} />
         <Stat label="You may not need" value={swaps.length} tone={swaps.length ? "positive" : "neutral"} />
         <Stat label={r.savings != null ? "Est. monthly savings" : "Interactions found"} value={r.savings != null ? `$${n(r.savings)}` : r.pharmacist.length + r.timing.length + r.other.length} />
+      </View>
+
+      <View style={{ marginTop: space.l, gap: space.s }}>
+        <Button title="Share with my pharmacist (PDF)" onPress={() => share("pdf")} accessibilityHint="Creates a one-page summary and opens the share sheet" />
+        <Button kind="ghost" title="Share as text" onPress={() => share("text")} />
       </View>
 
       {r.pharmacist.length > 0 && (
@@ -126,6 +168,19 @@ export default function Results() {
         ))}
         {r.schedule.excluded.map((x) => <Card key={x.name}><T v="body">{x.reason}</T></Card>)}
         {r.schedule.notes.map((x) => <T key={x} v="muted" style={{ marginTop: space.s }}>• {x}</T>)}
+        {mine && r.schedule.entries.length > 0 && (
+          <Card>
+            <T v="h3">{reminders === "on" ? "Daily reminders are on" : reminders === "outdated" ? "Your schedule changed" : "Get a reminder at each time"}</T>
+            <T v="muted" style={{ marginTop: space.xs, marginBottom: space.m }}>
+              {!remindersSupported ? "Reminders work in the iPhone app."
+                : reminders === "on" ? `${r.schedule.entries.length} reminders a day, on this phone only.`
+                : reminders === "outdated" ? "Update your reminders to match your new schedule."
+                : "One notification per time of day, with the reason. Nothing leaves your phone."}
+            </T>
+            <Button kind={reminders === "on" ? "ghost" : "primary"} disabled={busy || !remindersSupported} onPress={toggleReminders}
+              title={reminders === "on" ? "Turn off reminders" : reminders === "outdated" ? "Update reminders" : "Remind me daily"} />
+          </Card>
+        )}
         {r.timing.map((f) => <FlagCard key={f.id} f={f} />)}
       </Section>
 

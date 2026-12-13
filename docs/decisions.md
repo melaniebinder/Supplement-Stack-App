@@ -147,6 +147,10 @@ Short entries: what we chose, what we didn't, and why. Newest at the bottom. Sta
 **Chose** to save the user's stack on the device (AsyncStorage) with a "Clear my stack" action, **over** forgetting it on close, and to move the form's pure logic (search, unit conversion, the check gate) into `src/engine/presentation.ts` for both apps.
 **Why:** Re-entering a stack every time is the biggest drop-off risk, and on-device storage keeps the "nothing leaves your phone" promise (D-009), matching the web's browser storage. Shared form logic means a search or unit fix lands in both apps at once, and it's covered by tests rather than duplicated in two UIs.
 
+### D-034 · iOS phase 3: opt-in reminders, a pharmacist PDF, and haptics ✅
+**Chose** daily local notifications that are opt-in per stack (permission asked only when tapping "Remind me daily"), a pharmacist summary shared as PDF or text through the iOS share sheet, and light haptics, **over** asking for notification permission on launch or building in-app reminders.
+**Why:** Reminders turn the schedule into something people follow, which serves the "safer, simpler stack" north star. Asking only on intent respects users and gets better permission rates. Reminders are local, so nothing leaves the phone (D-009). The PDF replaces the web's print view, and the summary builder lives in the shared engine (`summary.ts`), tested and reusable by the web. The tests caught one real issue: a reminder initially explained the general "empty stomach" advice instead of the rule that mattered ("4 h after thyroid medication").
+
 ---
 
 _Template for new entries:_

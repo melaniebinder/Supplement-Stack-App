@@ -6,6 +6,7 @@ import { GOALS, canCheck, ingById, kb, makeProduct, searchIngredients, unitsFor,
 import { newKey, useStack, type StackState } from "../stack";
 import { Button, Card, Chip, Field, PickerSheet, T, ToggleRow } from "../ui/components";
 import { space, useTheme } from "../ui/theme";
+import { tap } from "../native/haptics";
 
 function StepHeader({ num, title, hint }: { num: string; title: string; hint?: string }) {
   const { c } = useTheme();
@@ -119,7 +120,7 @@ export default function Check() {
   const { state, setState, reset } = useStack();
   const [medsOpen, setMedsOpen] = useState(false);
   const gate = canCheck(state);
-  const add = (p: Product) => setState({ ...state, products: [...state.products, { ...p, key: newKey() }] });
+  const add = (p: Product) => { tap(); setState({ ...state, products: [...state.products, { ...p, key: newKey() }] }); };
   const scr = state.profile.screening ?? {};
   const setScr = (k: keyof typeof scr, v: boolean) => setState({ ...state, profile: { ...state.profile, screening: { ...scr, [k]: v } } });
   const medLabel = (d: string) => kb.picklist.find((m) => m.drug_class === d)?.label ?? d;
@@ -160,7 +161,7 @@ export default function Check() {
           options={kb.picklist.map((m) => ({ value: m.drug_class ?? "__other", label: m.label }))}
           onSelect={(v) => {
             if (v === "__other") setState({ ...state, otherMed: true, noMeds: false });
-            else if (!state.drugs.includes(v)) setState({ ...state, drugs: [...state.drugs, v], noMeds: false });
+            else if (!state.drugs.includes(v)) { tap(); setState({ ...state, drugs: [...state.drugs, v], noMeds: false }); }
           }} />
 
         <StepHeader num="03" title="About you" hint="Optional. Age and sex make upper limits more precise." />

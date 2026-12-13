@@ -27,7 +27,8 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-sharing"
     ],
     "scheme": "supplementstack",
     "description": "Check your supplement stack against your medications, see the evidence, and find out what you might not need."

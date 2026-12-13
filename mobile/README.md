@@ -30,10 +30,10 @@ npm run ios        # builds the knowledge base, starts Expo, and opens the iOS S
 |---|---|
 | Home | The pitch, the 5 example stacks, and "Check your own stack" (or "Continue your stack") |
 | Your stack | Search supplements, amounts and units, typical-product templates, "Why?" goals, monthly cost, medications with the "no medications" gate, "about you" screening. Saved only on this phone |
-| Results | The full check for an example or your own stack: pharmacist flags, daily schedule, upper limits, "you probably don't need this" (with savings), and the verified quote behind every flag |
+| Results | The full check for an example or your own stack: pharmacist flags, daily schedule, upper limits, "you probably don't need this" (with savings), and the verified quote behind every flag. **Share with my pharmacist** (PDF or text) and, for your own stack, **Remind me daily** |
 | About | What the app does, the live evidence numbers, and why it was built |
 
-Coming next (phase 3): schedule reminders as notifications, and sharing a summary with your pharmacist.
+Coming next (phase 4): photo scan of the Supplement Facts panel.
 
 ## How sharing works
 
@@ -41,6 +41,13 @@ Coming next (phase 3): schedule reminders as notifications, and sharing a summar
 - `metro.config.js` lets Metro, Expo's bundler, read those two folders.
 - `npm run kb` (run automatically by `npm start`, `npm run ios` and `npm run typecheck`) rebuilds `kb.json` from `data/`.
 - The engine's tests (`npm test` at the repo root, 58 now) cover both apps, including the shared search, unit and gate logic.
+
+## Native features to test on a device
+
+Reminders and the share sheet can't be exercised in this repo's CI, so check them on an iPhone or in the Simulator:
+- **Reminders:** tap *Remind me daily*, allow notifications, then set the phone's clock just before a slot time (or wait). Change your stack: the card should say *Your schedule changed*.
+- **PDF:** tap *Share with my pharmacist (PDF)* and pick *Save to Files* or *Print* to see the one-pager.
+- If a reminder doesn't arrive in Expo Go, build a development build with `npx expo run:ios` (local notifications are fully supported there).
 
 ## Checks
 
