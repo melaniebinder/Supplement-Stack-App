@@ -38,7 +38,7 @@ Organized by confidence, not dates. Items move left only once the step before th
 - [ ] Automated tests for the product invariants (citation coverage, lifestyle-first ordering)
 
 ## Later: guidance and growth
-- iOS app phases 3–4: schedule notifications, pharmacist summary, photo scan ([mobile spec](mobile.md)). Phases 1–2 are done: scaffold, examples, and your own stack (D-032, D-033)
+- iOS app phase 4: photo scan of the Supplement Facts panel ([mobile spec](mobile.md)). Phases 1–3 are done: scaffold and examples, your own stack, reminders, pharmacist PDF and haptics (D-032 to D-034)
 - Free-text medication search
 - Goal-based Guidance with the lifestyle-first ladder (5 goals)
 - Optional accounts and saved stacks

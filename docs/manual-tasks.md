@@ -41,7 +41,8 @@ Things that need a person: a browser, a credential, a professional, a decision, 
 - [ ] **Run the iOS app on your Mac** (about 10 min): `npm install` at the repo root, then `cd mobile && npm install && npm run ios`. Try all 5 examples, then enter your own stack ("Check your own stack"), in light and dark mode (Settings → Developer → Dark Appearance). Close and reopen the app to check your stack is still there.
 - [ ] **Take Simulator screenshots for the README** (Cmd+S in the Simulator) and add them to `design/ios/`.
 - [ ] **Optional: try it on your iPhone** with Expo Go (scan the QR code from `npm start`, same Wi-Fi).
-- [ ] **Decide the open questions** in [mobile.md](mobile.md): app icon and schedule notifications. (Saving your stack on the phone is decided: yes, on-device only, D-033.)
+- [ ] **Test the native features on a device or Simulator** (see `mobile/README.md`): turn on *Remind me daily* and confirm a notification arrives; change your stack and check the card says *Your schedule changed*; share the pharmacist PDF to *Files* and open it.
+- [ ] **Decide the app icon** (currently Expo's placeholder). Saving the stack (D-033) and reminders (D-034) are decided.
 
 ## 🟢 Housekeeping
 
